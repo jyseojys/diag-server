@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "Bestätigen und speichern",
   "dialog.btn_save_continue": "Speichern & Fortfahren",
   "wizard.delete_confirm": "Möchten Sie die Fehler für dieses Steuergerät löschen?",
-  "wizard.delete_condition_1": "• Motor AUS",
-  "wizard.delete_condition_2": "• Zündung EIN",
-  "wizard.delete_condition_3": "• Smart-Key im Erkennungsbereich ablegen",
   "wizard.delete_wait_off": "Zündung ausschalten und 30 Sekunden warten.",
   "wizard.delete_wait_time": "Verbleibende Zeit:",
   "wizard.delete_turn_on": "Drehen Sie den Zündschlüssel wieder auf EIN.",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "Vollständige ECU-Diagnose freischalten",
   "scan.pro_dialog_body": "Schließen Sie den speziellen PRO-Erweiterungsstecker an den in Ihrem Fahrzeug installierten OBD-Scanner an, um nicht nur [{}], sondern auch BSI und alle anderen tiefen Fahrzeugmodule uneingeschränkt zu diagnostizieren und zu verwalten.",
   "scan.pro_dialog_close": "Schließen",
-  "scan.pro_dialog_store": "Zum Shop",
+  "scan.pro_dialog_store": "Details",
   "scan.pro_store_preparing": "Die Shop-Seite wird derzeit vorbereitet.",
   "scan.tap_for_details": "Für Details tippen",
   "scan.hint_tap_fault_circle": "Tippen Sie links auf den Kreis für Fehlerdetails",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[PoBD-U Support]",
   "drawer.email_body_guide": "Bitte beschreiben Sie Ihr Anliegen unten. (Hängen Sie Screenshots in Ihrer Mail-App an und geben Sie Fahrzeugmodell, Baujahr und OBD-Scanner-Modell an.)",
   "drawer.email_fallback_copied": "Mail-App nicht verfügbar. E-Mail kopiert: {}",
+  "wizard.delete_condition_3": "• Smart-Key im Erkennungsbereich ablegen",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "Fortfahren",
   "dialog.abs_warn_main": "Stellen Sie sicher, dass der Motor AUS und die Zündung EIN ist.",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "Das Ausschalten der Zündung während der Fahrt birgt die Gefahr einer Lenkradsperre und des Ausfalls der Bremskraftunterstützung.",
   "dialog.ave_confirm_final": "Stillstand & Zündung AUS bestätigen!",
   "menu.upcoming_badge": "BALD",
-  "menu.sensor_upcoming_notice": "Das Auslesen der Sensoren wird in einem zukünftigen Update unterstützt."
+  "menu.sensor_upcoming_notice": "Das Auslesen der Sensoren wird in einem zukünftigen Update unterstützt.",
+  "wizard.cond_engine_off": "Motor AUS",
+  "wizard.cond_ignition_on": "Zündung EIN",
+  "wizard.cond_smartkey_pos": "Smart-Key am Leser"
 }

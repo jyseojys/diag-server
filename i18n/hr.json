@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "Potvrdi i spremi",
   "dialog.btn_save_continue": "Spremi i nastavi",
   "wizard.delete_confirm": "Želite li izbrisati greške za ovaj ECU?",
-  "wizard.delete_condition_1": "• Motor ugašen",
-  "wizard.delete_condition_2": "• Kontakt uključen (ON)",
-  "wizard.delete_condition_3": "• Postavite pametni ključ u područje prepoznavanja",
   "wizard.delete_wait_off": "Isključite ključ i pričekajte 30 sekundi.",
   "wizard.delete_wait_time": "Preostalo vrijeme:",
   "wizard.delete_turn_on": "Ponovno uključite ključ.",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "Otključaj potpunu ECU dijagnostiku",
   "scan.pro_dialog_body": "Spojite namjenski PRO priključak za proširenje na OBD skener ugrađen u vaše vozilo kako biste bez ograničenja dijagnosticirali i upravljali ne samo modulom [{}], već i BSI-jem te svim ostalim naprednim modulima vozila.",
   "scan.pro_dialog_close": "Zatvori",
-  "scan.pro_dialog_store": "Posjeti trgovinu",
+  "scan.pro_dialog_store": "Detalji",
   "scan.pro_store_preparing": "Stranica trgovine je u pripremi.",
   "scan.tap_for_details": "Dodirnite za detalje",
   "scan.hint_tap_fault_circle": "Dodirnite lijevi krug za detalje o greškama",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[Podrška PoBD-U]",
   "drawer.email_body_guide": "Opišite upit ispod. (Priložite snimke zaslona u aplikaciji e-pošte te navedite model vozila, godište i model OBD skenera.)",
   "drawer.email_fallback_copied": "E-poštu nije moguće otvoriti. Adresa kopirana:",
+  "wizard.delete_condition_3": "• Postavite pametni ključ u područje prepoznavanja",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "Nastavi",
   "dialog.abs_warn_main": "Provjerite je li motor ugašen, a kontakt uključen (ON).",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "Isključivanje kontakta u vožnji nosi rizik zaključavanja upravljača i gubitka servo kočnica.",
   "dialog.ave_confirm_final": "Potvrdite Zaustavljanje i ISKLJUČEN kontakt!",
   "menu.upcoming_badge": "USKORO",
-  "menu.sensor_upcoming_notice": "Očitavanje senzora bit će podržano u будуćem ažuriranju."
+  "menu.sensor_upcoming_notice": "Očitavanje senzora bit će podržano u будуćem ažuriranju.",
+  "wizard.cond_engine_off": "Motor ugašen",
+  "wizard.cond_ignition_on": "Kontakt uključen",
+  "wizard.cond_smartkey_pos": "Ključ na čitaču"
 }

@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "Confirmați și salvați",
   "dialog.btn_save_continue": "Salvați și continuați",
   "wizard.delete_confirm": "Doriți să ștergeți erorile pentru această ECU?",
-  "wizard.delete_condition_1": "• Motor oprit",
-  "wizard.delete_condition_2": "• Contact pus (ON)",
-  "wizard.delete_condition_3": "• Așezați cheia inteligentă în zona de detectare",
   "wizard.delete_wait_off": "Opriți cheia și așteptați 30 de secunde.",
   "wizard.delete_wait_time": "Timp rămas:",
   "wizard.delete_turn_on": "Rotiți din nou cheia în contactul ON.",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "Deblocare diagnoză completă ECU",
   "scan.pro_dialog_body": "Conectați conectorul dedicat de expansiune PRO la scanerul OBD instalat în vehicul pentru a diagnostica și gestiona fără limite nu doar [{}], ci și BSI și toate celelalte module avansate ale vehiculului.",
   "scan.pro_dialog_close": "Închide",
-  "scan.pro_dialog_store": "Mergi la magazin",
+  "scan.pro_dialog_store": "Detalii",
   "scan.pro_store_preparing": "Pagina magazinului este în curs de pregătire.",
   "scan.tap_for_details": "Atingeți pentru detalii",
   "scan.hint_tap_fault_circle": "Atingeți cercul din stânga pentru detaliile erorilor",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[Suport PoBD-U]",
   "drawer.email_body_guide": "Descrieți solicitarea mai jos. (Atașați capturi în aplicația de e-mail și menționați modelul mașinii, anul și modelul scanerului OBD.)",
   "drawer.email_fallback_copied": "",
+  "wizard.delete_condition_3": "• Așezați cheia inteligentă în zona de detectare",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "Continuă",
   "dialog.abs_warn_main": "Asigurați-vă că motorul este oprit și contactul este pus (ON).",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "Luarea contactului în mers implică riscul blocării direcției și pierderii servofrânei.",
   "dialog.ave_confirm_final": "Confirmați Oprirea și Contactul LUAT!",
   "menu.upcoming_badge": "ÎN CURÂND",
-  "menu.sensor_upcoming_notice": "Citirea senzorilor va fi acceptată într-o actualizare viitoare."
+  "menu.sensor_upcoming_notice": "Citirea senzorilor va fi acceptată într-o actualizare viitoare.",
+  "wizard.cond_engine_off": "Motor oprit",
+  "wizard.cond_ignition_on": "Contact pus (ON)",
+  "wizard.cond_smartkey_pos": "Cheia pe cititor"
 }

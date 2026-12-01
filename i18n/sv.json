@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "Bekräfta och spara",
   "dialog.btn_save_continue": "Spara och fortsätt",
   "wizard.delete_confirm": "Vill du radera felen för den här styrenheten?",
-  "wizard.delete_condition_1": "• Motor AV",
-  "wizard.delete_condition_2": "• Tändning PÅ",
-  "wizard.delete_condition_3": "• Placera smartnyckeln i avläsningsområdet",
   "wizard.delete_wait_off": "Stäng av nyckeln och vänta i 30 sekunder.",
   "wizard.delete_wait_time": "Återstående tid:",
   "wizard.delete_turn_on": "Vrid PÅ nyckeln igen.",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "Lås upp fullständig ECU-diagnostik",
   "scan.pro_dialog_body": "Anslut den dedikerade PRO-expansionskontakten till OBD-skannern i ditt fordon för att obegränsat diagnostisera och hantera inte bara [{}], utan även BSI och alla andra djupa fordonsmoduler.",
   "scan.pro_dialog_close": "Stäng",
-  "scan.pro_dialog_store": "Till butiken",
+  "scan.pro_dialog_store": "Detaljer",
   "scan.pro_store_preparing": "Butikssidan förbereds.",
   "scan.tap_for_details": "Tryck för detaljer",
   "scan.hint_tap_fault_circle": "Tryck på den vänstra cirkeln för feldetaljer",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[PoBD-U Support]",
   "drawer.email_body_guide": "Beskriv ditt ärende nedan. (Bifoga skärmdumpar i e-postappen och ange bilmodell, årsmodell och OBD-skannermodell.)",
   "drawer.email_fallback_copied": "Kunde inte öppna e-postapp. Adress kopierad: {}",
+  "wizard.delete_condition_3": "• Placera smartnyckeln i avläsningsområdet",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "Fortsätt",
   "dialog.abs_warn_main": "Kontrollera att motorn är AV och tändningen är PÅ.",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "Att stänga av tändningen under körning medför risk för rattlåsning och förlorad bromsservo.",
   "dialog.ave_confirm_final": "Bekräfta Stillastående & Tändning AV!",
   "menu.upcoming_badge": "SNART",
-  "menu.sensor_upcoming_notice": "Sensoravläsning kommer att stödjas i en framtida uppdatering."
+  "menu.sensor_upcoming_notice": "Sensoravläsning kommer att stödjas i en framtida uppdatering.",
+  "wizard.cond_engine_off": "Motor AV",
+  "wizard.cond_ignition_on": "Tändning PÅ",
+  "wizard.cond_smartkey_pos": "Nyckel vid läsare"
 }

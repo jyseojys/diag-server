@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "确认并保存",
   "dialog.btn_save_continue": "保存并继续",
   "wizard.delete_confirm": "您是否希望清除此ECU的故障代码？",
-  "wizard.delete_condition_1": "• 发动机关闭",
-  "wizard.delete_condition_2": "• 点火开关打开 (ON)",
-  "wizard.delete_condition_3": "• 将智能钥匙放置在车内感应区",
   "wizard.delete_wait_off": "关闭点火开关，等待30秒。",
   "wizard.delete_wait_time": "剩余时间：",
   "wizard.delete_turn_on": "再次打开点火开关。",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "解锁全车 ECU 深度诊断",
   "scan.pro_dialog_body": "将专用 PRO 扩展转接头连接到车上安装的 OBD 扫描仪，即可无限制地诊断和管理包括 [{}] 以及 BSI 在内的全车所有深层控制模块。",
   "scan.pro_dialog_close": "关闭",
-  "scan.pro_dialog_store": "前往商店",
+  "scan.pro_dialog_store": "详情",
   "scan.pro_store_preparing": "商店页面正在筹备中。",
   "scan.tap_for_details": "点击查看详情",
   "scan.hint_tap_fault_circle": "点击左侧圆圈查看故障详情",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[PoBD-U 咨询]",
   "drawer.email_body_guide": "请在下方填写咨询内容。（请在邮件应用中添加屏幕截图附件，并注明车型、年份及 OBD 扫描仪型号。）",
   "drawer.email_fallback_copied": "",
+  "wizard.delete_condition_3": "• 将智能钥匙放置在车内感应区",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "继续",
   "dialog.abs_warn_main": "请确保发动机已关闭且点火开关处于打开 (ON) 状态。",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "行驶中关闭点火开关会导致方向盘锁死及制动助力丧失，存在严重事故风险。",
   "dialog.ave_confirm_final": "确认车辆已停稳且点火开关已关闭 (OFF)！",
   "menu.upcoming_badge": "即将支持",
-  "menu.sensor_upcoming_notice": "传感器读取功能将在后续更新中支持。"
+  "menu.sensor_upcoming_notice": "传感器读取功能将在后续更新中支持。",
+  "wizard.cond_engine_off": "发动机熄火",
+  "wizard.cond_ignition_on": "点火开关打开 (ON)",
+  "wizard.cond_smartkey_pos": "智能钥匙置于感应区"
 }

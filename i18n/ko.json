@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "확인 및 저장",
   "dialog.btn_save_continue": "저장 후 계속",
   "wizard.delete_confirm": "해당 제어 장치의 결함을 삭제하시겠습니까?",
-  "wizard.delete_condition_1": "• 엔진 시동 OFF",
-  "wizard.delete_condition_2": "• 키 스위치 ON",
-  "wizard.delete_condition_3": "• 스마트키를 차량 내 인식 위치에 비치",
   "wizard.delete_wait_off": "키를 끄고 30초 동안 대기해 주세요.",
   "wizard.delete_wait_time": "남은 시간:",
   "wizard.delete_turn_on": "키를 다시 ON 해주세요.",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "모든 ECU 정밀 진단 활성화",
   "scan.pro_dialog_body": "차량에 장착된 OBD 스캐너에 전용 PRO 확장 젠더를 연결하면 [{}]뿐만 아니라 BSI 등 차량의 모든 심층 모듈을 제한 없이 진단하고 관리할 수 있습니다.",
   "scan.pro_dialog_close": "닫기",
-  "scan.pro_dialog_store": "스토어 이동",
+  "scan.pro_dialog_store": "상세",
   "scan.pro_store_preparing": "스토어 페이지 준비 중입니다.",
   "scan.tap_for_details": "터치하여 상세 확인",
   "scan.hint_tap_fault_circle": "좌측 원형 터치 시 상세 확인",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[PoBD-U 문의]",
   "drawer.email_body_guide": "문의 내용을 아래에 작성해 주세요. (메일 화면 상단의 첨부 아이콘으로 화면 캡처 사진을 첨부하시고, 차종 / 연식 / OBD 스캐너 모델명을 적어주시면 빠른 확인에 도움이 됩니다.)",
   "drawer.email_fallback_copied": "메일 앱을 열 수 없어 개발자 이메일 주소가 복사되었습니다: {}",
+  "wizard.delete_condition_3": "• 스마트키를 차량 내 인식 위치에 비치",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "진행",
   "dialog.abs_warn_main": "엔진 시동 OFF 및 키 스위치 ON 상태를 확인해 주세요.",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "주행 중 키 스위치를 끄면 조향 잠금 및 제동 보조 상실로 심각한 사고 위험이 있습니다.",
   "dialog.ave_confirm_final": "정차 및 키 OFF 확인!",
   "menu.upcoming_badge": "예정",
-  "menu.sensor_upcoming_notice": "센서 읽기 기능은 추후 업데이트를 통해 지원될 예정입니다."
+  "menu.sensor_upcoming_notice": "센서 읽기 기능은 추후 업데이트를 통해 지원될 예정입니다.",
+  "wizard.cond_engine_off": "엔진 시동 OFF",
+  "wizard.cond_ignition_on": "키 스위치 ON 상태",
+  "wizard.cond_smartkey_pos": "스마트키 인식 위치 고정"
 }

@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "Confirmar y guardar",
   "dialog.btn_save_continue": "Guardar y continuar",
   "wizard.delete_confirm": "¿Desea borrar los fallos de esta ECU?",
-  "wizard.delete_condition_1": "• Motor apagado",
-  "wizard.delete_condition_2": "• Contacto en ON",
-  "wizard.delete_condition_3": "• Colocar la llave inteligente en la zona de detección",
   "wizard.delete_wait_off": "Apague la llave y espere 30 segundos.",
   "wizard.delete_wait_time": "Tiempo restante:",
   "wizard.delete_turn_on": "Vuelve a encender la llave.",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "Desbloquear diagnóstico completo de ECU",
   "scan.pro_dialog_body": "Conectá el conector de expansión PRO dedicado al escáner OBD instalado en tu vehículo para diagnosticar y gestionar sin límites no solo [{}], sino también la BSI y todos los demás módulos profundos del vehículo.",
   "scan.pro_dialog_close": "Cerrar",
-  "scan.pro_dialog_store": "Ir a la tienda",
+  "scan.pro_dialog_store": "Detalles",
   "scan.pro_store_preparing": "La página de la tienda está en preparación.",
   "scan.tap_for_details": "Tocá para ver detalles",
   "scan.hint_tap_fault_circle": "Tocá el círculo izquierdo para ver el detalle de fallas",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[Soporte PoBD-U]",
   "drawer.email_body_guide": "Describí tu consulta a continuación. (Adjuntá capturas en tu app de correo e indicá modelo del vehículo, año y modelo del escáner OBD.)",
   "drawer.email_fallback_copied": "",
+  "wizard.delete_condition_3": "• Colocar la llave inteligente en la zona de detección",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "Continuar",
   "dialog.abs_warn_main": "Asegúrese de que el motor esté apagado y el contacto en ON.",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "Apagar el contacto en marcha implica riesgo de bloqueo de dirección y pérdida de asistencia de frenado.",
   "dialog.ave_confirm_final": "¡Confirme Vehículo Detenido y Contacto OFF!",
   "menu.upcoming_badge": "PRONTO",
-  "menu.sensor_upcoming_notice": "La lectura de sensores estará disponible en una futura actualización."
+  "menu.sensor_upcoming_notice": "La lectura de sensores estará disponible en una futura actualización.",
+  "wizard.cond_engine_off": "Motor apagado",
+  "wizard.cond_ignition_on": "Contacto en ON",
+  "wizard.cond_smartkey_pos": "Llave en zona lectora"
 }

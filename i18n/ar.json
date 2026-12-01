@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "تأكيد وحفظ",
   "dialog.btn_save_continue": "حفظ ومتابعة",
   "wizard.delete_confirm": "هل ترغب في حذف الأعطال الخاصة بوحدة التحكم الإلكترونية هذه؟",
-  "wizard.delete_condition_1": "• المحرك متوقف",
-  "wizard.delete_condition_2": "• السويتش في وضع التشغيل (ON)",
-  "wizard.delete_condition_3": "• ضع المفتاح الذكي في منطقة الاستشعار داخل المركبة",
   "wizard.delete_wait_off": "أطفئ المفتاح وانتظر لمدة 30 ثانية.",
   "wizard.delete_wait_time": "الوقت المتبقي:",
   "wizard.delete_turn_on": "أعد تشغيل المفتاح.",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "تفعيل التشخيص الدقيق لجميع وحدات التحكم ECU",
   "scan.pro_dialog_body": "قم بتوصيل موصل التوسعة PRO المخصص بجهاز فحص OBD المثبت في سيارتك لتشخيص وإدارة ليس فقط [{}]، بل أيضاً وحدة BSI وجميع وحدات المركبة العميقة الأخرى بلا حدود.",
   "scan.pro_dialog_close": "إغلاق",
-  "scan.pro_dialog_store": "الانتقال إلى المتجر",
+  "scan.pro_dialog_store": "التفاصيل",
   "scan.pro_store_preparing": "صفحة المتجر قيد التحضير.",
   "scan.tap_for_details": "اضغط للتفاصيل",
   "scan.hint_tap_fault_circle": "اضغط على الدائرة اليسرى لتفاصيل الأعطال",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[دعم PoBD-U]",
   "drawer.email_body_guide": "يرجى كتابة استفسارك أدناه. (أرفق لقطات الشاشة في تطبيق البريد واذكر طراز السيارة وسنة الصنع وطراز ماسح OBD.)",
   "drawer.email_fallback_copied": "",
+  "wizard.delete_condition_3": "• ضع المفتاح الذكي في منطقة الاستشعار داخل المركبة",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "متابعة",
   "dialog.abs_warn_main": "تأكد من إيقاف المحرك وتشغيل السويتش (ON).",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "إيقاف السويتش أثناء القيادة يعرضك لخطر قفل المقود وفقدان مساعد الفرامل.",
   "dialog.ave_confirm_final": "تأكيد التوقف وإيقاف السويتش (OFF)!",
   "menu.upcoming_badge": "قريباً",
-  "menu.sensor_upcoming_notice": "سيتم دعم قراءة المستشعرات في تحديث مستقبلي."
+  "menu.sensor_upcoming_notice": "سيتم دعم قراءة المستشعرات في تحديث مستقبلي.",
+  "wizard.cond_engine_off": "إيقاف المحرك",
+  "wizard.cond_ignition_on": "تشغيل السويتش (ON)",
+  "wizard.cond_smartkey_pos": "تثبيت المفتاح الذكي بموضع القراءة"
 }

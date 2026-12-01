@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "Onayla ve Kaydet",
   "dialog.btn_save_continue": "Kaydet ve Devam Et",
   "wizard.delete_confirm": "Bu ECU'daki arızaları silmek ister misiniz?",
-  "wizard.delete_condition_1": "• Motor kapalı",
-  "wizard.delete_condition_2": "• Kontak açık (ON)",
-  "wizard.delete_condition_3": "• Akıllı anahtarı algılama alanına yerleştirin",
   "wizard.delete_wait_off": "Kontağı kapatın ve 30 saniye bekleyin.",
   "wizard.delete_wait_time": "Kalan süre:",
   "wizard.delete_turn_on": "Anahtarı tekrar AÇIK konuma getirin.",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "Tüm ECU Tanılamasını Etkinleştir",
   "scan.pro_dialog_body": "Aracınıza takılı OBD tarayıcısına özel PRO Genişletme Konektörünü bağlayarak yalnızca [{}] modülünü değil, BSI ve diğer tüm derin araç modüllerini sınır olmadan teşhis하고 yönetebilirsiniz.",
   "scan.pro_dialog_close": "Kapat",
-  "scan.pro_dialog_store": "Mağazaya Git",
+  "scan.pro_dialog_store": "Detaylar",
   "scan.pro_store_preparing": "Mağaza sayfası hazırlanıyor.",
   "scan.tap_for_details": "Ayrıntılar için dokunun",
   "scan.hint_tap_fault_circle": "Arıza ayrıntıları için soldaki daireye dokunun",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[PoBD-U Destek]",
   "drawer.email_body_guide": "Talebinizi aşağıya yazın. (Posta uygulamasında ekran görüntülerini ekleyin ve araç modeli, yılı ile OBD tarayıcı modelini belirtin.)",
   "drawer.email_fallback_copied": "",
+  "wizard.delete_condition_3": "• Akıllı anahtarı algılama alanına yerleştirin",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "Devam Et",
   "dialog.abs_warn_main": "Motorun kapalı ve kontağın açık (ON) olduğundan emin olun.",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "Sürüş sırasında kontağı kapatmak direksiyon kilitlenmesi ve fren desteği kaybı tehlikesi yaratır.",
   "dialog.ave_confirm_final": "Park Halinde ve Kontak KAPALI onaylayın!",
   "menu.upcoming_badge": "YAKINDA",
-  "menu.sensor_upcoming_notice": "Sensör okuma özelliği gelecekteki bir güncellemeyle desteklenecektir."
+  "menu.sensor_upcoming_notice": "Sensör okuma özelliği gelecekteki bir güncellemeyle desteklenecektir.",
+  "wizard.cond_engine_off": "Motor KAPALI",
+  "wizard.cond_ignition_on": "Kontak AÇIK",
+  "wizard.cond_smartkey_pos": "Anahtar okuyucuda"
 }

@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "Confirmar e salvar",
   "dialog.btn_save_continue": "Salvar e continuar",
   "wizard.delete_confirm": "Deseja apagar as falhas desta ECU?",
-  "wizard.delete_condition_1": "• Motor desligado",
-  "wizard.delete_condition_2": "• Ignição ligada (ON)",
-  "wizard.delete_condition_3": "• Colocar a chave presencial na área de detecção",
   "wizard.delete_wait_off": "Desligue a ignição e aguarde 30 segundos.",
   "wizard.delete_wait_time": "Tempo restante:",
   "wizard.delete_turn_on": "Gire a chave para a posição ON novamente.",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "Desbloquear diagnóstico completo de ECU",
   "scan.pro_dialog_body": "Conecte o conector de expansão PRO dedicado ao scanner OBD instalado no seu veículo para diagnosticar e gerenciar sem limites não apenas [{}], mas também a BSI e todos os outros módulos profundos do veículo.",
   "scan.pro_dialog_close": "Fechar",
-  "scan.pro_dialog_store": "Ir para a loja",
+  "scan.pro_dialog_store": "Detalhes",
   "scan.pro_store_preparing": "A página da loja está em preparação.",
   "scan.tap_for_details": "Toque para ver detalhes",
   "scan.hint_tap_fault_circle": "Toque no círculo à esquerda para ver detalhes das falhas",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[Suporte PoBD-U]",
   "drawer.email_body_guide": "Descreva sua dúvida abaixo. (Anexe capturas no app de e-mail e informe o modelo do veículo, ano e modelo do scanner OBD.)",
   "drawer.email_fallback_copied": "",
+  "wizard.delete_condition_3": "• Colocar a chave presencial na área de detecção",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "Prosseguir",
   "dialog.abs_warn_main": "Certifique-se de que o motor esteja desligado e a ignição ligada (ON).",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "Desligar a ignição em movimento traz risco de travamento da direção e perda do servo-freio.",
   "dialog.ave_confirm_final": "Confirme Veículo Parado e Ignição OFF!",
   "menu.upcoming_badge": "BREVE",
-  "menu.sensor_upcoming_notice": "A leitura de sensores será compatível em uma atualização futura."
+  "menu.sensor_upcoming_notice": "A leitura de sensores será compatível em uma atualização futura.",
+  "wizard.cond_engine_off": "Motor desligado",
+  "wizard.cond_ignition_on": "Ignição ligada (ON)",
+  "wizard.cond_smartkey_pos": "Chave no leitor"
 }

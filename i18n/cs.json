@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "Potvrdit a uložit",
   "dialog.btn_save_continue": "Uložit a pokračovat",
   "wizard.delete_confirm": "Chcete smazat chyby této řídicí jednotky (ECU)?",
-  "wizard.delete_condition_1": "• Motor vypnutý",
-  "wizard.delete_condition_2": "• Zapalování zapnuté (ON)",
-  "wizard.delete_condition_3": "• Umístěte chytrý klíč do zóny snímání",
   "wizard.delete_wait_off": "Vypněte klíček a počkejte 30 sekund.",
   "wizard.delete_wait_time": "Zbývající čas:",
   "wizard.delete_turn_on": "Znovu otočte klíčem do polohy ON.",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "Odemknout kompletní diagnostiku ECU",
   "scan.pro_dialog_body": "Připojte vyhrazený rozšiřovací konektor PRO k OBD skeneru nainstalovanému ve vozidle a diagnostikujte i spravujte bez omezení nejen [{}], ale také BSI a všechny ostatní hluboké moduly vozidla.",
   "scan.pro_dialog_close": "Zavřít",
-  "scan.pro_dialog_store": "Přejít do obchodu",
+  "scan.pro_dialog_store": "Podrobnosti",
   "scan.pro_store_preparing": "Stránka obchodu se připravuje.",
   "scan.tap_for_details": "Klepněte pro podrobnosti",
   "scan.hint_tap_fault_circle": "Klepnutím na levý kruh zobrazíte podrobnosti o chybách",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[Podpora PoBD-U]",
   "drawer.email_body_guide": "Popište prosím svůj dotaz níže. (Přiložte snímky v e-mailové aplikaci a uveďte model vozu, rok výroby a model OBD skeneru.)",
   "drawer.email_fallback_copied": "Nelze otevřít e-mail. Adresa zkopírována: {}",
+  "wizard.delete_condition_3": "• Umístěte chytrý klíč do zóny snímání",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "Pokračovat",
   "dialog.abs_warn_main": "Ujistěte se, že je motor vypnutý a zapalování zapnuté (ON).",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "Vypnutí zapalování za jízdy představuje riziko uzamčení řízení a ztráty posilovače brzd.",
   "dialog.ave_confirm_final": "Potvrďte Zastavení a VYPNUTÉ zapalování!",
   "menu.upcoming_badge": "BRZY",
-  "menu.sensor_upcoming_notice": "Čtení snímačů bude podporováno v budoucí aktualizaci."
+  "menu.sensor_upcoming_notice": "Čtení snímačů bude podporováno v budoucí aktualizaci.",
+  "wizard.cond_engine_off": "Motor vypnutý",
+  "wizard.cond_ignition_on": "Zapalování zapnuté",
+  "wizard.cond_smartkey_pos": "Klíč na čtečce"
 }

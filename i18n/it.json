@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "Conferma e salva",
   "dialog.btn_save_continue": "Salva e continua",
   "wizard.delete_confirm": "Desideri cancellare gli errori relativi a questa centralina?",
-  "wizard.delete_condition_1": "• Motore spento",
-  "wizard.delete_condition_2": "• Quadro acceso (ON)",
-  "wizard.delete_condition_3": "• Posizionare la chiave elettronica nella zona di rilevamento",
   "wizard.delete_wait_off": "Spegnere il quadro e attendere 30 secondi.",
   "wizard.delete_wait_time": "Tempo rimanente:",
   "wizard.delete_turn_on": "Riaccendi il quadro.",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "Sblocca la diagnosi completa delle centraline",
   "scan.pro_dialog_body": "Collega il connettore di espansione PRO dedicato allo scanner OBD installato nel veicolo per diagnosticare e gestire senza limiti non solo [{}], ma anche il BSI e tutti gli altri moduli avanzati del veicolo.",
   "scan.pro_dialog_close": "Chiudi",
-  "scan.pro_dialog_store": "Vai allo Store",
+  "scan.pro_dialog_store": "Dettagli",
   "scan.pro_store_preparing": "La pagina dello store è in preparazione.",
   "scan.tap_for_details": "Tocca per i dettagli",
   "scan.hint_tap_fault_circle": "Tocca il cerchio a sinistra per i dettagli dei guasti",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[Supporto PoBD-U]",
   "drawer.email_body_guide": "Descrivi la tua richiesta qui sotto. (Allega gli screenshot nell'app email e indica modello del veicolo, anno e modello dello scanner OBD.)",
   "drawer.email_fallback_copied": "Impossibile aprire l'app email. Indirizzo copiato: {}",
+  "wizard.delete_condition_3": "• Posizionare la chiave elettronica nella zona di rilevamento",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "Procedi",
   "dialog.abs_warn_main": "Assicurarsi che il motore sia spento e il quadro acceso (ON).",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "Spegnere il quadro in marcia comporta il rischio di bloccasterzo e perdita del servofreno.",
   "dialog.ave_confirm_final": "Conferma Veicolo Fermo e Quadro SPENTO!",
   "menu.upcoming_badge": "PRESTO",
-  "menu.sensor_upcoming_notice": "La lettura dei sensori sarà supportata in un futuro aggiornamento."
+  "menu.sensor_upcoming_notice": "La lettura dei sensori sarà supportata in un futuro aggiornamento.",
+  "wizard.cond_engine_off": "Motore spento",
+  "wizard.cond_ignition_on": "Quadro acceso (ON)",
+  "wizard.cond_smartkey_pos": "Chiave sul lettore"
 }

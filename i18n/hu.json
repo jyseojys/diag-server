@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "Megerősítés és mentés",
   "dialog.btn_save_continue": "Mentés és folytatás",
   "wizard.delete_confirm": "Törölni kívánja az ECU hibáit?",
-  "wizard.delete_condition_1": "• Motor leállítva",
-  "wizard.delete_condition_2": "• Gyújtás BE",
-  "wizard.delete_condition_3": "• Helyezze az okoskulcsot az érzékelési zónába",
   "wizard.delete_wait_off": "Kapcsolja ki a kulcsot, és várjon 30 másodpercet.",
   "wizard.delete_wait_time": "Hátralévő idő:",
   "wizard.delete_turn_on": "Kapcsolja be újra a kulcsot.",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "Teljes ECU diagnosztika feloldása",
   "scan.pro_dialog_body": "Csatlakoztassa a dedikált PRO bővítőcsatlakozót a járműbe szerelt OBD szkennerhez, hogy korlátozás nélkül diagnosztizálhassa és kezelhesse nemcsak a(z) [{}] modult, hanem a BSI-t és a jármű összes többi mélyebb modulját is.",
   "scan.pro_dialog_close": "Bezárás",
-  "scan.pro_dialog_store": "Áruház megnyitása",
+  "scan.pro_dialog_store": "Részletek",
   "scan.pro_store_preparing": "Az áruház oldala előkészítés alatt áll.",
   "scan.tap_for_details": "Érintse meg a részletekért",
   "scan.hint_tap_fault_circle": "Érintse meg a bal oldali kört a hibák részleteiért",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[PoBD-U Támogatás]",
   "drawer.email_body_guide": "Kérjük, írja le kérdését alább. (Csatolja a képernyőképeket a levelezőben, és adja meg az autó típusát, évjáratát és az OBD-szkenner modelljét.)",
   "drawer.email_fallback_copied": "Nem nyitható meg a levelező. Cím másolva: {}",
+  "wizard.delete_condition_3": "• Helyezze az okoskulcsot az érzékelési zónába",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "Folytatás",
   "dialog.abs_warn_main": "Győződjön meg arról, hogy a motor le van állítva, és a gyújtás BE van kapcsolva.",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "A gyújtás menet közbeni kikapcsolása kormányzáródás és fékrásegítés-vesztés veszélyével jár.",
   "dialog.ave_confirm_final": "Álló helyzet és Gyújtás KI megerősítése!",
   "menu.upcoming_badge": "HAMAROSAN",
-  "menu.sensor_upcoming_notice": "Az érzékelők olvasása egy jövőbeli frissítésben lesz támogatott."
+  "menu.sensor_upcoming_notice": "Az érzékelők olvasása egy jövőbeli frissítésben lesz támogatott.",
+  "wizard.cond_engine_off": "Motor KI",
+  "wizard.cond_ignition_on": "Gyújtás BE",
+  "wizard.cond_smartkey_pos": "Kulcs az olvasón"
 }

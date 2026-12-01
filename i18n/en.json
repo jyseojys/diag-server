@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "Confirm & Save",
   "dialog.btn_save_continue": "Save & Continue",
   "wizard.delete_confirm": "Do you wish to delete the faults for this ECU?",
-  "wizard.delete_condition_1": "• Engine OFF",
-  "wizard.delete_condition_2": "• Ignition ON",
-  "wizard.delete_condition_3": "• Place the smart key in the detection area",
   "wizard.delete_wait_off": "Turn off the key and wait for 30 seconds.",
   "wizard.delete_wait_time": "Time remaining:",
   "wizard.delete_turn_on": "Turn the key ON again.",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "Unlock Full Vehicle Diagnostics",
   "scan.pro_dialog_body": "Connect the dedicated PRO Expansion Connector to the OBD scanner installed in your vehicle to diagnose and manage not only [{}], but also BSI and all other deep vehicle modules without limits.",
   "scan.pro_dialog_close": "Close",
-  "scan.pro_dialog_store": "Visit Store",
+  "scan.pro_dialog_store": "Details",
   "scan.pro_store_preparing": "Store page is under preparation.",
   "scan.tap_for_details": "Tap for details",
   "scan.hint_tap_fault_circle": "Tap the left circle for fault details",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[PoBD-U Support]",
   "drawer.email_body_guide": "Please describe your inquiry below. (Attach screenshots in your mail app, and include your vehicle model, year, and OBD Scanner model for faster support.)",
   "drawer.email_fallback_copied": "Could not open mail app. Email copied: {}",
+  "wizard.delete_condition_3": "• Place the smart key in the detection area",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "Proceed",
   "dialog.abs_warn_main": "Make sure the engine is OFF and the ignition is ON.",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "Turning off the ignition while driving risks steering lock engagement and loss of brake assist.",
   "dialog.ave_confirm_final": "Confirm Parked & Ignition OFF!",
   "menu.upcoming_badge": "SOON",
-  "menu.sensor_upcoming_notice": "Sensor reading will be supported in a future update."
+  "menu.sensor_upcoming_notice": "Sensor reading will be supported in a future update.",
+  "wizard.cond_engine_off": "Engine OFF",
+  "wizard.cond_ignition_on": "Ignition ON",
+  "wizard.cond_smartkey_pos": "Keep smart key on reader"
 }

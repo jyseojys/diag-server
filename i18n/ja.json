@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "確認して保存する",
   "dialog.btn_save_continue": "保存して続行",
   "wizard.delete_confirm": "このECUの故障コードを削除しますか？",
-  "wizard.delete_condition_1": "• エンジン停止 (OFF)",
-  "wizard.delete_condition_2": "• イグニッション ON",
-  "wizard.delete_condition_3": "• スマートキーを車内の認識エリアに配置",
   "wizard.delete_wait_off": "キーをオフにして、30秒間待ちます。",
   "wizard.delete_wait_time": "残り時間：",
   "wizard.delete_turn_on": "キーをもう一度オンにしてください。",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "全ECU精密診断の有効化",
   "scan.pro_dialog_body": "車両に装着されたOBDスキャナーに専用のPRO拡張コネクタを接続すると、[{}]だけでなくBSIなど車両のすべての深層モジュールを制限なく診断・管理できます。",
   "scan.pro_dialog_close": "閉じる",
-  "scan.pro_dialog_store": "ストアへ移動",
+  "scan.pro_dialog_store": "詳細",
   "scan.pro_store_preparing": "ストアページを準備中です。",
   "scan.tap_for_details": "タップして詳細を確認",
   "scan.hint_tap_fault_circle": "左側の円をタップして故障詳細を確認",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[PoBD-U お問い合わせ]",
   "drawer.email_body_guide": "お問い合わせ内容を以下にご記入ください。（メール画面で画面キャプチャを添付し、車種・年式・OBDスキャナーの型番をご記載ください。）",
   "drawer.email_fallback_copied": "",
+  "wizard.delete_condition_3": "• スマートキーを車内の認識エリアに配置",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "続行",
   "dialog.abs_warn_main": "エンジンが停止(OFF)し、イグニッションがONであることを確認してください。",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "走行中にイグニッションをOFFにすると、ステアリングロックやブレーキ倍力喪失による重大な事故の危険があります。",
   "dialog.ave_confirm_final": "停車およびイグニッションOFFを確認！",
   "menu.upcoming_badge": "予定",
-  "menu.sensor_upcoming_notice": "センサー読み取り機能は今後のアップデートで対応予定です。"
+  "menu.sensor_upcoming_notice": "センサー読み取り機能は今後のアップデートで対応予定です。",
+  "wizard.cond_engine_off": "エンジン停止",
+  "wizard.cond_ignition_on": "イグニッションON",
+  "wizard.cond_smartkey_pos": "スマートキーを認識位置に固定"
 }

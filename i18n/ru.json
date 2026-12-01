@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "Подтвердить и сохранить",
   "dialog.btn_save_continue": "Сохранить и продолжить",
   "wizard.delete_confirm": "Вы хотите удалить ошибки для этого блока управления двигателем?",
-  "wizard.delete_condition_1": "• Двигатель выключен",
-  "wizard.delete_condition_2": "• Зажигание включено (ON)",
-  "wizard.delete_condition_3": "• Поместите смарт-ключ в зону распознавания",
   "wizard.delete_wait_off": "Выключите зажигание и подождите 30 секунд.",
   "wizard.delete_wait_time": "Осталось времени:",
   "wizard.delete_turn_on": "Снова включите зажигание.",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "Разблокировать полную диагностику ЭБУ",
   "scan.pro_dialog_body": "Подключите специальный расширительный разъем PRO к установленному в автомобиле OBD-сканеру, чтобы без ограничений диагностировать и обслуживать не только [{}], но и BSI, а также все остальные глубинные блоки автомобиля.",
   "scan.pro_dialog_close": "Закрыть",
-  "scan.pro_dialog_store": "Перейти в магазин",
+  "scan.pro_dialog_store": "Подробнее",
   "scan.pro_store_preparing": "Страница магазина находится в разработке.",
   "scan.tap_for_details": "Нажмите для подробностей",
   "scan.hint_tap_fault_circle": "Нажмите на круг слева для просмотра ошибок",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[Поддержка PoBD-U]",
   "drawer.email_body_guide": "Опишите вопрос ниже. (Прикрепите скриншоты в почте и укажите модель авто, год выпуска и модель OBD-сканера.)",
   "drawer.email_fallback_copied": "",
+  "wizard.delete_condition_3": "• Поместите смарт-ключ в зону распознавания",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "Продолжить",
   "dialog.abs_warn_main": "Убедитесь, что двигатель выключен, а зажигание включено (ON).",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "Выключение зажигания на ходу грозит блокировкой руля и потерей усилителя тормозов.",
   "dialog.ave_confirm_final": "Подтвердите: остановка и зажигание ВЫКЛ!",
   "menu.upcoming_badge": "СКОРО",
-  "menu.sensor_upcoming_notice": "Чтение датчиков будет поддерживаться в будущем обновлении."
+  "menu.sensor_upcoming_notice": "Чтение датчиков будет поддерживаться в будущем обновлении.",
+  "wizard.cond_engine_off": "Двигатель выключен",
+  "wizard.cond_ignition_on": "Зажигание включено",
+  "wizard.cond_smartkey_pos": "Ключ в зоне считывания"
 }

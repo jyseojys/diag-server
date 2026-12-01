@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "Vahvista ja tallenna",
   "dialog.btn_save_continue": "Tallenna ja jatka",
   "wizard.delete_confirm": "Haluatko poistaa tämän ohjausyksikön viat?",
-  "wizard.delete_condition_1": "• Moottori sammutettu",
-  "wizard.delete_condition_2": "• Sytytysvirta päällä (ON)",
-  "wizard.delete_condition_3": "• Aseta älyavain tunnistusalueelle",
   "wizard.delete_wait_off": "Sammuta virta-avain ja odota 30 sekuntia.",
   "wizard.delete_wait_time": "Jäljellä oleva aika:",
   "wizard.delete_turn_on": "Käännä avain uudelleen ON-asentoon.",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "Avaa täysi ECU-diagnostiikka",
   "scan.pro_dialog_body": "Yhdistä erillinen PRO-laajennusliitin ajoneuvoosi asennettuun OBD-skanneriin diagnosoidaksesi ja hallitaksesi rajoituksetta [{}]-ohjainlaitteen lisäksi myös BSI-moduulia ja kaikkia muita ajoneuvon syvämoduuleja.",
   "scan.pro_dialog_close": "Sulje",
-  "scan.pro_dialog_store": "Siirry kauppaan",
+  "scan.pro_dialog_store": "Tiedot",
   "scan.pro_store_preparing": "Kauppasivua valmistellaan.",
   "scan.tap_for_details": "Napauta nähdäksesi tiedot",
   "scan.hint_tap_fault_circle": "Napauta vasenta ympyrää nähdäksesi vikatiedot",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[PoBD-U Tuki]",
   "drawer.email_body_guide": "Kuvaa asiasi alla. (Liitä kuvakaappaukset sähköpostisovelluksessa ja ilmoita ajoneuvon malli, vuosimalli sekä OBD-skannerin malli.)",
   "drawer.email_fallback_copied": "Sähköpostia ei voitu avata. Osoite kopioitu: {}",
+  "wizard.delete_condition_3": "• Aseta älyavain tunnistusalueelle",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "Jatka",
   "dialog.abs_warn_main": "Varmista, että moottori on sammutettu ja sytytysvirta päällä (ON).",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "Sytytysvirran katkaiseminen ajon aikana aiheuttaa ohjauslukon kytkeytymisen ja jarrutehostimen menetyksen vaaran.",
   "dialog.ave_confirm_final": "Vahvista pysäköinti ja sytytysvirta OFF!",
   "menu.upcoming_badge": "PIAN",
-  "menu.sensor_upcoming_notice": "Antureiden lukemista tuetaan tulevassa päivityksessä."
+  "menu.sensor_upcoming_notice": "Antureiden lukemista tuetaan tulevassa päivityksessä.",
+  "wizard.cond_engine_off": "Moottori sammutettu",
+  "wizard.cond_ignition_on": "Sytytysvirta PÄÄLLÄ",
+  "wizard.cond_smartkey_pos": "Avain lukijalla"
 }

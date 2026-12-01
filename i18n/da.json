@@ -77,9 +77,6 @@
   "dialog.btn_save_confirm": "Bekræft og gem",
   "dialog.btn_save_continue": "Gem og fortsæt",
   "wizard.delete_confirm": "Ønsker du at slette fejlene for denne ECU?",
-  "wizard.delete_condition_1": "• Motor slukket",
-  "wizard.delete_condition_2": "• Tænding TIL",
-  "wizard.delete_condition_3": "• Placer smartnøglen i registreringsområdet",
   "wizard.delete_wait_off": "Sluk for nøglen og vent i 30 sekunder.",
   "wizard.delete_wait_time": "Resterende tid:",
   "wizard.delete_turn_on": "Drej nøglen til ON igen.",
@@ -122,7 +119,7 @@
   "scan.pro_dialog_title": "Lås op for fuld ECU-fejlsøgning",
   "scan.pro_dialog_body": "Tilslut det dedikerede PRO-udvidelsesstik til OBD-scanneren i dit køretøj for uden begrænsninger at diagnosticere og administrere ikke kun [{}], men også BSI og alle andre dybe køretøjsmoduler.",
   "scan.pro_dialog_close": "Luk",
-  "scan.pro_dialog_store": "Gå til butik",
+  "scan.pro_dialog_store": "Detaljer",
   "scan.pro_store_preparing": "Butikssiden er under forberedelse.",
   "scan.tap_for_details": "Tryk for detaljer",
   "scan.hint_tap_fault_circle": "Tryk på cirklen til venstre for fejldetaljer",
@@ -174,6 +171,7 @@
   "drawer.email_subject": "[PoBD-U Support]",
   "drawer.email_body_guide": "Beskriv din henvendelse nedenfor. (Vedhæft skærmbilleder i mail-appen, og angiv bilmodel, årgang og OBD-scannermodel.)",
   "drawer.email_fallback_copied": "Kunne ikke åbne mail-app. Adresse kopieret: {}",
+  "wizard.delete_condition_3": "• Placer smartnøglen i registreringsområdet",
   "dialog.btn_skip_ecu": "SKIP",
   "dialog.btn_proceed": "Fortsæt",
   "dialog.abs_warn_main": "Kontroller, at motoren er slukket, og tændingen er TIL.",
@@ -187,5 +185,8 @@
   "dialog.ave_warn_sub": "At slukke tændingen under kørsel medfører risiko for ratlås og tab af bremseforstærkning.",
   "dialog.ave_confirm_final": "Bekræft Parkering & Tænding FRA!",
   "menu.upcoming_badge": "SNART",
-  "menu.sensor_upcoming_notice": "Sensoraflæsning vil blive understøttet i en fremtidig opdatering."
+  "menu.sensor_upcoming_notice": "Sensoraflæsning vil blive understøttet i en fremtidig opdatering.",
+  "wizard.cond_engine_off": "Motor slukket",
+  "wizard.cond_ignition_on": "Tænding TIL",
+  "wizard.cond_smartkey_pos": "Nøgle på læser"
 }
