@@ -25,7 +25,7 @@
   "scan.permission_denied": "Potrebna sta dovoljenja za Bluetooth in lokacijo.",
   "scan.exit_error": "Napaka pri izhodu: {}",
   "scan.scan_error": "Napaka pri skeniranju: {}",
-  "scan.system_devices_error": "Napaka v seznanjenem seznamu: {}",
+  "scan.system_devices_error": "Napaka v parnem seznamu: {}",
   "scan.scan_start_error": "Začetek skeniranja ni uspel: {}",
   "scan.scan_stop_error": "Skeniranja ni bilo mogoče ustaviti: {}",
   "scan.connect_error": "Povezava ni uspela: {}",
@@ -218,5 +218,15 @@
   "dpf.err_routine_poll_rejected": "Poizvedba o stanju rutine zavrnjena. ({})",
   "dpf.abort_with_code": "Rutina ustavljena. (Koda: {})",
   "dpf.abort_routine_fault": "Ustavljeno zaradi napake v rutini.",
-  "dpf.err_routine_timeout": "Časovna omejitev rutine je potekla."
+  "dpf.err_routine_timeout": "Časovna omejitev rutine je potekla.",
+  "menu.special_diag_nox_reset": "Ponovna inicializacija napak sistema deNOx",
+  "nox.unsupported_ecu": "Ta krmilna enota ne podpira ponovne inicializacije sistema deNOx.",
+  "nox.err_scanner_not_connected": "Povezave s skenerjem OBD ni mogoče preveriti.",
+  "nox.ready_to_start_desc": "Predhodno preverjanje končano. Pritisnite Začni ponastavitev za začetek.",
+  "nox.btn_start_reset": "Začni ponastavitev",
+  "nox.btn_stop_reset": "Ustavi postopek",
+  "nox.status_ecu_reset": "Ponastavljanje ECU in čakanje na ponovni zagon...",
+  "nox.status_completed": "Ponovna inicializacija sistema deNOx je končana.",
+  "nox.status_aborted": "Ponovna inicializacija sistema deNOx je bila ustavljena.",
+  "nox.nrc_engine_running_stop_first": "Motor deluje. Ugasnite motor (kontakt VKLOPLJEN) in poskusite znova."
 }

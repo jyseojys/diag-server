@@ -218,5 +218,15 @@
   "dpf.err_routine_poll_rejected": "Routine status query rejected. ({})",
   "dpf.abort_with_code": "Routine stopped. (Code: {})",
   "dpf.abort_routine_fault": "Stopped due to a routine fault.",
-  "dpf.err_routine_timeout": "Routine timed out."
+  "dpf.err_routine_timeout": "Routine timed out.",
+  "menu.special_diag_nox_reset": "NOx System Fault Reinitialization",
+  "nox.unsupported_ecu": "This ECU does not support NOx system fault reinitialization.",
+  "nox.err_scanner_not_connected": "Unable to verify the OBD Scanner connection.",
+  "nox.ready_to_start_desc": "Pre-check completed. Press Start Reset to begin the procedure.",
+  "nox.btn_start_reset": "Start Reset",
+  "nox.btn_stop_reset": "Stop Procedure",
+  "nox.status_ecu_reset": "Resetting ECU and waiting for restart...",
+  "nox.status_completed": "NOx system fault reinitialization completed.",
+  "nox.status_aborted": "NOx system fault reinitialization stopped.",
+  "nox.nrc_engine_running_stop_first": "Engine is running. Turn off the engine (keep ignition ON) and try again."
 }

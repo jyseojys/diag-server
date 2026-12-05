@@ -33,7 +33,7 @@
   "scan.found_devices": "Appareils trouvés",
   "scan.unknown_device": "Appareil inconnu",
   "scan.no_devices_found": "Aucun scanner OBD détecté.\\nAppuyez sur actualiser pour relancer la recherche.",
-  "scan.start_scan": "DÉMARRER L'ANALYSE",
+  "scan.start_scan": "LANCER L'ANALYSE",
   "scan.stop_scan": "ARRÊTER L'ANALYSE",
   "scan.connecting": "De liaison...",
   "vehicle.title": "Sélectionner le véhicule",
@@ -218,5 +218,15 @@
   "dpf.err_routine_poll_rejected": "Requête d'état de routine refusée. ({})",
   "dpf.abort_with_code": "Routine interrompue. (Code : {})",
   "dpf.abort_routine_fault": "Arrêté en raison d'un défaut de routine.",
-  "dpf.err_routine_timeout": "Délai d'attente de la routine dépassé."
+  "dpf.err_routine_timeout": "Délai d'attente de la routine dépassé.",
+  "menu.special_diag_nox_reset": "Réinitialisation des défauts du système deNOx",
+  "nox.unsupported_ecu": "Ce calculateur ne prend pas en charge la réinitialisation du système deNOx.",
+  "nox.err_scanner_not_connected": "Impossible de vérifier la connexion du scanner OBD.",
+  "nox.ready_to_start_desc": "Vérification préalable terminée. Appuyez sur Démarrer pour lancer la procédure.",
+  "nox.btn_start_reset": "Démarrer la réinitialisation",
+  "nox.btn_stop_reset": "Arrêter la procédure",
+  "nox.status_ecu_reset": "Réinitialisation du calculateur en cours...",
+  "nox.status_completed": "La réinitialisation des défauts du système deNOx est terminée.",
+  "nox.status_aborted": "La réinitialisation du système deNOx a été interrompue.",
+  "nox.nrc_engine_running_stop_first": "Le moteur tourne. Coupez le moteur (contact mis) et réessayez."
 }

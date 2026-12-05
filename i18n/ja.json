@@ -218,5 +218,15 @@
   "dpf.err_routine_poll_rejected": "ルーチン状態照会が拒否されました。({})",
   "dpf.abort_with_code": "ルーチンが中断されました。(コード: {})",
   "dpf.abort_routine_fault": "ルーチン異常により中断されました。",
-  "dpf.err_routine_timeout": "ルーチンの待機時間が超過しました。"
+  "dpf.err_routine_timeout": "ルーチンの待機時間が超過しました。",
+  "menu.special_diag_nox_reset": "NOx浄化システム故障の再初期化",
+  "nox.unsupported_ecu": "このECUはNOxシステム故障の再初期化に対応していません。",
+  "nox.err_scanner_not_connected": "車両に装着されたOBDスキャナーの接続情報を確認できません。",
+  "nox.ready_to_start_desc": "事前条件の確認が完了しました。「初期化開始」を押すと手順を開始します。",
+  "nox.btn_start_reset": "初期化開始",
+  "nox.btn_stop_reset": "手順を中断",
+  "nox.status_ecu_reset": "ECUソフトリセットおよび再起動待機中...",
+  "nox.status_completed": "NOx浄化システム故障の再初期化が完了しました。",
+  "nox.status_aborted": "NOx浄化システム故障の再初期化が中断されました。",
+  "nox.nrc_engine_running_stop_first": "エンジンが始動しています。エンジンを停止（イグニッションON維持）してから再試行してください。"
 }
