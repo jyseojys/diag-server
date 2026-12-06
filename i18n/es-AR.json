@@ -70,7 +70,7 @@
   "dialog.instruction_title": "Instrucciones de trabajo",
   "dialog.vin_new_detected": "Se ha detectado un nuevo vehículo.",
   "dialog.vin_fail_title": "Falló el reconocimiento del VIN.",
-  "dialog.vin_success_msg": "Se ha leído correctamente un nuevo código VIN desde BSI.\\n¿Desea continuar con el diagnóstico de este vehículo?",
+  "dialog.vin_success_msg": "Se ha leído correctamente un nuevo código VIN desde BSI. ¿Desea continuar con el diagnóstico de este vehículo?",
   "dialog.vin_fail_msg": "No se pudo leer automáticamente el VIN del vehículo. Introdúzcalo manualmente o omita este paso.",
   "dialog.vin_hint": "Código VIN (17 dígitos)",
   "dialog.btn_skip": "Saltar",
@@ -234,5 +234,14 @@
   "menu.special_diag_nox_reset_sub": "Reinicializar fallas y contadores del sistema SCR / deNOx",
   "drawer.prefer_english_title": "Mostrar en inglés",
   "drawer.prefer_english_on_desc": "Mostrar siempre los textos en inglés.",
-  "drawer.prefer_english_off_desc": "Seguir el idioma del sistema."
+  "drawer.prefer_english_off_desc": "Seguir el idioma del sistema.",
+  "dpf.coolant_temp_label": "Temperatura del refrigerante",
+  "dpf.coolant_target_wait_desc": "(Avance automático por encima de {})",
+  "dpf.press_next_desc": "Presioná Siguiente abajo para continuar.",
+  "dpf.ready_to_start_desc": "Verificación previa completada. Presioná Iniciar regeneración para comenzar.",
+  "dpf.user_stopped_fallback": "Regeneración detenida tras una solicitud del equipo de diagnóstico",
+  "nox.status_stopping": "Deteniendo procedimiento...",
+  "nox.err_execution_failed": "Se produjo un error durante la reinicialización de fallas de NOx.",
+  "nox.err_wdbi_failed": "Error al escribir los datos adaptativos.",
+  "nox.err_ecu_reset_failed": "Respuesta de reinicio de la ECU no válida."
 }

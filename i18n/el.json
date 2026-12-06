@@ -44,7 +44,7 @@
   "scan.rescan_options": "Επιλέξτε την επιλογή Επανάληψης Σάρωσης",
   "scan.rescan_all": "Επανάληψη σάρωσης όλων των ενοτήτων",
   "scan.rescan_failed": "Επανάληψη σάρωσης αποτυχημένων μονάδων",
-  "scan.rescan_dtc": "Μονάδες επανάληψης σάρωσης κωδικών DTC",
+  "scan.rescan_dtc": "Μονάδες επανάληψης σάρωσης κωδικών πρόσβασης",
   "scan.init_obd": "Αρχικοποίηση OBD...",
   "scan.fault_count": "Ελαττωματικές μονάδες ECU:",
   "scan.scan_complete": "Η σάρωση ολοκληρώθηκε",
@@ -86,7 +86,7 @@
   "wizard.btn_cancel": "Ματαίωση",
   "wizard.btn_proceed": "Προχωρώ",
   "wizard.btn_start_timer": "Έναρξη χρονοδιακόπτη",
-  "wizard.btn_verify": "Επαλήθευση και Επανάληψη Σάρωσης",
+  "wizard.btn_verify": "Επαλήθευση & Επανάληψη σάρωσης",
   "wizard.btn_close": "Κοντά",
   "wizard.delete_condition_title": "Απαιτούμενες προϋποθέσεις",
   "sensor.disconnected": "Ασύνδετος",
@@ -234,5 +234,14 @@
   "menu.special_diag_nox_reset_sub": "Επαναρχικοποίηση σφαλμάτων και μετρητών συστήματος SCR / deNOx",
   "drawer.prefer_english_title": "Εμφάνιση στα Αγγλικά",
   "drawer.prefer_english_on_desc": "Εμφάνιση κειμένων πάντα στα Αγγλικά.",
-  "drawer.prefer_english_off_desc": "Αυτόματη χρήση γλώσσας συστήματος."
+  "drawer.prefer_english_off_desc": "Αυτόματη χρήση γλώσσας συστήματος.",
+  "dpf.coolant_temp_label": "Θερμοκρασία ψυκτικού υγρού",
+  "dpf.coolant_target_wait_desc": "(Αυτόματη συνέχεια πάνω από {})",
+  "dpf.press_next_desc": "Πατήστε Επόμενο παρακάτω για συνέχεια.",
+  "dpf.ready_to_start_desc": "Ο προέλεγχος ολοκληρώθηκε. Πατήστε Έναρξη αναγέννησης για να ξεκινήσετε.",
+  "dpf.user_stopped_fallback": "Η αναγέννηση διακόπηκε κατόπιν αιτήματος του διαγνωστικού εργαλείου",
+  "nox.status_stopping": "Διακοπή διαδικασίας...",
+  "nox.err_execution_failed": "Παρουσιάστηκε σφάλμα κατά την επαναφορά σφαλμάτων NOx.",
+  "nox.err_wdbi_failed": "Αποτυχία εγγραφής προσαρμοστικών δεδομένων.",
+  "nox.err_ecu_reset_failed": "Μη έγκυρη απόκριση επαναφοράς ECU."
 }

@@ -60,7 +60,7 @@
   "drawer.desc_server_upload": "CSVファイルをUbuntuサーバーに送信する",
   "drawer.menu_clear_db": "ログDBをクリアする",
   "drawer.menu_reset_vehicle": "スキャン履歴＆車両選択リセット",
-  "drawer.desc_reset_vehicle": "別の車両の診断に使用します",
+  "drawer.desc_reset_vehicle": "別の車両の診断に使用してください",
   "drawer.title_language": "言語設定",
   "scan.hint_fault_tap": "番号をタップして不具合を確認してください",
   "error.no_comm_address": "このデバイスには通信アドレス情報がありません。",
@@ -234,5 +234,14 @@
   "menu.special_diag_nox_reset_sub": "尿素水(SCR/deNOx)システムの故障および警告を再初期化",
   "drawer.prefer_english_title": "英語表示に固定",
   "drawer.prefer_english_on_desc": "システム言語の代わりに英語で表示します。",
-  "drawer.prefer_english_off_desc": "システム言語を自動適用します。"
+  "drawer.prefer_english_off_desc": "システム言語を自動適用します。",
+  "dpf.coolant_temp_label": "冷却水温度",
+  "dpf.coolant_target_wait_desc": "（{} を超えると自動で進行）",
+  "dpf.press_next_desc": "下の「次へ」ボタンを押して続行します。",
+  "dpf.ready_to_start_desc": "事前確認が完了しました。「再生開始」を押すと手順を開始します。",
+  "dpf.user_stopped_fallback": "診断機からの要求により再生を中断しました",
+  "nox.status_stopping": "手順の中断を要求中...",
+  "nox.err_execution_failed": "NOxシステム故障の再初期化中にエラーが発生しました。",
+  "nox.err_wdbi_failed": "学習データの書き込みに失敗しました。",
+  "nox.err_ecu_reset_failed": "ECUリセット応答が正しくありません。"
 }

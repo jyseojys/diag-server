@@ -16,7 +16,7 @@
   "main.searching_device": "Поиск предыдущего устройства.",
   "main.reconnect_failed": "Автоматическое переподключение не удалось.",
   "main.reconnect_failed_desc": "Не удалось найти предыдущее устройство или соединение не удалось.",
-  "main.manual_connect": "Попытка ручного подключения",
+  "main.manual_connect": "Попытка подключения вручную",
   "main.preset_title": "Быстрый ввод для часто используемых OBD-сканеров:",
   "main.preset_default": "По умолчанию",
   "main.preset_old": "Старая модель",
@@ -56,7 +56,7 @@
   "drawer.desc_realtime_log": "Просмотреть собранные необработанные данные",
   "drawer.menu_email_log": "Журнал электронных писем (CSV)",
   "drawer.desc_email_log": "Извлеките файл для отладки.",
-  "drawer.menu_server_upload": "Загрузите журнал событий на сервер.",
+  "drawer.menu_server_upload": "Загрузите журнал событий диска на сервер.",
   "drawer.desc_server_upload": "Отправка CSV-файла на сервер Ubuntu",
   "drawer.menu_clear_db": "Очистить базу данных журналов",
   "drawer.menu_reset_vehicle": "Сброс сканирования и выбора авто",
@@ -234,5 +234,14 @@
   "menu.special_diag_nox_reset_sub": "Повторная инициализация ошибок и счетчиков системы SCR / deNOx",
   "drawer.prefer_english_title": "Отображать на английском",
   "drawer.prefer_english_on_desc": "Всегда отображать текст на английском.",
-  "drawer.prefer_english_off_desc": "Использовать язык системы."
+  "drawer.prefer_english_off_desc": "Использовать язык системы.",
+  "dpf.coolant_temp_label": "Температура охлаждающей жидкости",
+  "dpf.coolant_target_wait_desc": "(Автоматический переход выше {})",
+  "dpf.press_next_desc": "Нажмите «Далее» ниже, чтобы продолжить.",
+  "dpf.ready_to_start_desc": "Предварительная проверка завершена. Нажмите «Начать регенерацию» для запуска.",
+  "dpf.user_stopped_fallback": "Регенерация остановлена по запросу диагностического прибора",
+  "nox.status_stopping": "Остановка процедуры...",
+  "nox.err_execution_failed": "Произошла ошибка при сбросе неисправностей системы NOx.",
+  "nox.err_wdbi_failed": "Не удалось записать адаптивные данные.",
+  "nox.err_ecu_reset_failed": "Некорректный ответ на сброс ЭБУ."
 }
