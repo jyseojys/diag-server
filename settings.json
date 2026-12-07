@@ -1,6 +1,6 @@
 {
-  "schema_version": 2,
-  "updated_at": "2026-12-01",
+  "schema_version": 3,
+  "updated_at": "2026-12-07",
   "standard_can_only_architectures": [
     "CDPO",
     "DPE",
@@ -55,5 +55,48 @@
     "max_consecutive_timeouts": 3,
     "auto_step_up_delay_ms": 20,
     "heavy_sensor_cooldown_ms": 5000
+  },
+  "pack_repair_safety": {
+    "show_drawer_banner": true,
+    "require_ack_checkbox": true,
+    "disabled_ack_features": [],
+    "drawer_banner": {
+      "ko": "전문 정비 전용 — 수리 완료 및 안전 확보 후 실행하세요.",
+      "en": "Professional use only — Run after repairs and safety checks."
+    },
+    "ack_checkbox_label": {
+      "ko": "주의사항을 확인했으며 안전 조건을 충족합니다.",
+      "en": "I confirm all precautions and safety conditions."
+    },
+    "feature_notices": {
+      "DPF_REGEN": {
+        "ko": [
+          "배기 고온(550~700°C) 주의: 실외 환기된 평지에서 실행하세요.",
+          "오일 희석·센서 고장 미수리 시 엔진·DPF가 손상될 수 있습니다."
+        ],
+        "en": [
+          "High exhaust heat (550–700°C): Run outdoors on level ground.",
+          "Unrepaired faults or oil dilution may damage the engine or DPF."
+        ]
+      },
+      "NOX_RESET": {
+        "ko": [
+          "부품 미수리 시 초기화 후에도 경고가 재발합니다.",
+          "절차 중 배터리 전압과 OBD 스캐너 연결을 유지하세요."
+        ],
+        "en": [
+          "Warnings will return if faulty parts are not repaired.",
+          "Keep battery voltage stable and OBD Scanner connected."
+        ]
+      },
+      "DEFAULT": {
+        "ko": [
+          "부품 점검·수리 후 실행하며 통신 중 OBD 스캐너를 분리하지 마세요."
+        ],
+        "en": [
+          "Run after repairs and keep the OBD Scanner connected."
+        ]
+      }
+    }
   }
 }
