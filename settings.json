@@ -61,40 +61,40 @@
     "require_ack_checkbox": true,
     "disabled_ack_features": [],
     "drawer_banner": {
-      "ko": "전문 정비 전용 — 수리 완료 및 안전 확보 후 실행하세요.",
-      "en": "Professional use only — Run after repairs and safety checks."
+      "ko": "전문 정비 전용 — 앱은 기능만 제공하며, 조작 미숙으로 인한 고장은 일체 사용자 책임입니다.",
+      "en": "Professional use only — This app only provides the tool; any failure from improper use is solely the user's responsibility."
     },
     "ack_checkbox_label": {
-      "ko": "주의사항을 확인했으며 안전 조건을 충족합니다.",
-      "en": "I confirm all precautions and safety conditions."
+      "ko": "앱은 기능만 제공하며, 조작 미숙·무리한 실행으로 인한 고장은 일체 본인 책임임에 동의합니다.",
+      "en": "I agree that this app only provides the function and I assume full responsibility for any damage or failure caused by improper use."
     },
     "feature_notices": {
       "DPF_REGEN": {
         "ko": [
-          "배기 고온(550~700°C) 주의: 실외 환기된 평지에서 실행하세요.",
-          "오일 희석·센서 고장 미수리 시 엔진·DPF가 손상될 수 있습니다."
+          "배기 고온(550~700°C) 화재 위험 — 반드시 실외 환기된 평지에서 가연물을 치우고 실행하세요.",
+          "오일 희석·부품 고장 미수리 상태에서 강제 실행 시 심각한 엔진·DPF 파손이 발생할 수 있습니다."
         ],
         "en": [
-          "High exhaust heat (550–700°C): Run outdoors on level ground.",
-          "Unrepaired faults or oil dilution may damage the engine or DPF."
+          "High exhaust heat (550–700°C) fire risk — Run only outdoors on level ground away from flammables.",
+          "Forced execution with oil dilution or unrepaired faults may cause severe engine or DPF damage."
         ]
       },
       "NOX_RESET": {
         "ko": [
-          "부품 미수리 시 초기화 후에도 경고가 재발합니다.",
-          "절차 중 배터리 전압과 OBD 스캐너 연결을 유지하세요."
+          "물리적 고장 미수리 상태에서 초기화만 실행하면 경고가 재발하거나 시동 제한이 유지됩니다.",
+          "절차 중 배터리 방전이나 OBD 스캐너 임의 분리 시 ECU 초기화 오류가 발생할 수 있습니다."
         ],
         "en": [
-          "Warnings will return if faulty parts are not repaired.",
-          "Keep battery voltage stable and OBD Scanner connected."
+          "Resetting without repairing physical faults will cause warnings or start lockouts to persist.",
+          "Battery drain or disconnecting the OBD Scanner during the procedure may cause ECU initialization errors."
         ]
       },
       "DEFAULT": {
         "ko": [
-          "부품 점검·수리 후 실행하며 통신 중 OBD 스캐너를 분리하지 마세요."
+          "정비 완료 후에만 실행하며, 통신 중 전원 차단이나 OBD 스캐너 분리를 절대 금합니다."
         ],
         "en": [
-          "Run after repairs and keep the OBD Scanner connected."
+          "Run only after completing repairs; never cut power or disconnect the OBD Scanner during communication."
         ]
       }
     }
