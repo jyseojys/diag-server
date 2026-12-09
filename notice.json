@@ -1,6 +1,6 @@
 {
   "is_active": true,
-  "notice_id": "20261123_urgent_notice_v1",
+  "notice_id": "20261209_initial_setup_notice_v1",
   "type": "urgent",
   "repeat_policy": "once",
   "min_app_version": "",
@@ -12,11 +12,11 @@
   "action_urls": {},
   "action_labels": {},
   "titles": {
-    "ko": "중요 안내",
-    "en": "IMPORTANT"
+    "ko": "최초 실행 필수 안내",
+    "en": "INITIAL SETUP NOTICE"
   },
   "messages": {
-    "ko": "안정적인 ECU 통신을 위해 최신 버전 유지를 권장합니다. 진단 중에는 차량 전원을 유지해 주세요.",
-    "en": "Please keep the app updated for stable ECU communication and maintain vehicle ignition during diagnostics."
+    "ko": "최초 설치 후 앱이 정상 동작하려면 인터넷에 연결된 상태에서 필수 진단 파일 다운로드가 완료되어야 합니다. 특히 모바일 데이터(LTE/5G)가 없는 기기에서 Wi-Fi OBD 스캐너를 연결할 경우, 먼저 일반 인터넷에 연결해 초기 파일 다운로드를 마친 뒤 스캐너 Wi-Fi로 전환해 주세요.",
+    "en": "An active internet connection is required after installation to download essential diagnostic files. If you use a Wi-Fi OBD Scanner on a device without mobile data, please connect to the internet first to complete the initial download before switching to the scanner's Wi-Fi."
   }
 }
