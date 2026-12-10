@@ -100,22 +100,25 @@
     }
   },
   "sensor_ui_rules": {
-    "version": "20261210_05",
+    "version": "20261210_06",
     "_blink_options_guide": "mode: smart_alert(방안A) | pulse | on_change | both | off / style: dark_toggle | green_glow / focus_summary_hide_box_units: [\"km\", \"L\"](방안B)",
     "enable_focus_summary_menu": true,
+    "table_row_height": 58.0,
+    "focus_box_width": 104.0,
+    "focus_box_height": 36.0,
     "dim_all_zero_numeric_values": true,
     "zero_dim_exclude_units": [
       "°C",
       "°F"
     ],
     "temp_sanity_min_c": -60.0,
-    "temp_sanity_max_c": 1500.0,
+    "temp_sanity_max_c": 1000.0,
     "hide_focus_box_when_zero": true,
     "focus_summary_hide_box_units": [],
     "black_box_show_border": false,
     "black_box_blink_mode": "smart_alert",
     "black_box_blink_style": "dark_toggle",
-    "black_box_pulse_period_ms": 1100,
+    "black_box_pulse_period_ms": 1000,
     "blink_duration_ms": 400,
     "level1_inactive_state_keys": {
       "d_06284": "아니오",
