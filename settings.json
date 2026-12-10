@@ -100,9 +100,27 @@
     }
   },
   "sensor_ui_rules": {
-    "version": "20261210_06",
+    "version": "20261210_07",
     "_blink_options_guide": "mode: smart_alert(방안A) | pulse | on_change | both | off / style: dark_toggle | green_glow / focus_summary_hide_box_units: [\"km\", \"L\"](방안B)",
     "enable_focus_summary_menu": true,
+    "bottom_menu_label_keys": {
+      "d_08526": "인젝터 분류",
+      "d_12858": "인젝터 등급 정보",
+      "d_03481": "인젝터 코드 읽기",
+      "d_12762": "디젤 인젝터 코드 읽기"
+    },
+    "hidden_menu_label_keys": {
+      "d_16321": "가장 최근 이벤트 이전 크루즈 컨트롤 비활성화 원인",
+      "d_16322": "크루즈 컨트롤 비활성화 원인(-2)~(-9), (8)",
+      "d_09290": "마지막 20~40km / 40~60km 주행 기록",
+      "d_16295": "현재 주행 거리 (마지막 20km)",
+      "d_09275": "현재 주행 (마지막 20km 이상)"
+    },
+    "hide_bsi_history_menus": false,
+    "bsi_hidden_menu_label_keys": {
+      "d_11121": "논스톱 카운터: 마지막 20km 주행 구간",
+      "d_11332": "20~40km / 40~60km 주행 거리 추적 논스탑 카운터"
+    },
     "table_row_height": 58.0,
     "focus_box_width": 104.0,
     "focus_box_height": 36.0,
