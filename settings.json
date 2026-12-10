@@ -99,6 +99,34 @@
       }
     }
   },
+
+  "drawer_menus": [
+    {
+      "id": "user_manual",
+      "_guide": "매뉴얼 완성 후 enabled: true 로 변경하고 url 에 주소를 넣으면 즉시 노출됩니다. (launch_mode: in_app | external / icon: none | book | help | video | web / position: after_stats | before_contact | after_contact)",
+      "enabled": true,
+      "show_when_empty": true,
+      "position": "before_contact",
+      "icon": "none",
+      "launch_mode": "in_app",
+      "langs": [],
+      "title_i18n_key": "drawer.menu_user_manual",
+      "subtitle_i18n_key": "drawer.desc_user_manual",
+      "title": {
+        "ko": "사용자 매뉴얼",
+        "en": "User Manual"
+      },
+      "subtitle": {
+        "ko": "앱 사용법 및 OBD 스캐너 연결 가이드",
+        "en": "App usage & OBD Scanner connection guide"
+      },
+      "url": {
+        "ko": "",
+        "default": ""
+      }
+    }
+  ],
+
   "sensor_ui_rules": {
     "version": "20261210_07",
     "_blink_options_guide": "mode: smart_alert(방안A) | pulse | on_change | both | off / style: dark_toggle | green_glow / focus_summary_hide_box_units: [\"km\", \"L\"](방안B)",
