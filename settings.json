@@ -105,7 +105,7 @@
       "id": "user_manual",
       "_guide": "매뉴얼 완성 후 enabled: true 로 변경하고 url 에 주소를 넣으면 즉시 노출됩니다. (launch_mode: in_app | external / icon: none | book | help | video | web / position: after_stats | before_contact | after_contact)",
       "enabled": true,
-      "show_when_empty": true,
+      "show_when_empty": false,
       "position": "before_contact",
       "icon": "none",
       "launch_mode": "in_app",
@@ -121,8 +121,8 @@
         "en": "App usage & OBD Scanner connection guide"
       },
       "url": {
-        "ko": "",
-        "default": ""
+        "ko": "https://pobd-server.duckdns.org",
+        "default": "https://pobd-server.duckdns.org"
       }
     }
   ],
