@@ -100,8 +100,8 @@
     }
   },
   "sensor_ui_rules": {
-    "version": "20261210_03",
-    "_blink_options_guide": "mode: pulse | on_change | both | off / style: dark_toggle | green_glow / period_ms: 400~3000",
+    "version": "20261210_04",
+    "_blink_options_guide": "mode: pulse | on_change | both | off / style: dark_toggle | green_glow / show_border: true | false / period_ms: 400~3000",
     "enable_focus_summary_menu": true,
     "dim_all_zero_numeric_values": true,
     "zero_dim_exclude_units": [
@@ -109,9 +109,10 @@
       "°F"
     ],
     "hide_focus_box_when_zero": true,
+    "black_box_show_border": false,
     "black_box_blink_mode": "pulse",
-    "black_box_blink_style": "green_glow", //dark_toggle
-    "black_box_pulse_period_ms": 1200, 
+    "black_box_blink_style": "dark_toggle",
+    "black_box_pulse_period_ms": 1200,
     "blink_duration_ms": 350,
     "level1_inactive_state_keys": {
       "d_06284": "아니오",
