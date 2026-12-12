@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-12",
   "standard_can_only_architectures": [
     "CDPO",
     "DPE",
@@ -128,7 +128,7 @@
   ],
 
   "sensor_ui_rules": {
-    "version": "20261210_07",
+    "version": "20261212_01",
     "_blink_options_guide": "mode: smart_alert(방안A) | pulse | on_change | both | off / style: dark_toggle | green_glow / focus_summary_hide_box_units: [\"km\", \"L\"](방안B)",
     "enable_focus_summary_menu": true,
     "bottom_menu_label_keys": {
@@ -157,6 +157,11 @@
       "°C",
       "°F"
     ],
+    "unit_one_neutral_label_keys": {
+      "d_05634": "실린더 *1 인젝터 플로우 보정 요인 (무단위 배율형 미작동 기본값 1.0)",
+      "d_08495": "*1 실린더의 인젝터 유량 보정 값 (무단위 배율형일 때만 1.0 적용)",
+      "d_11110": "실린더*1 인젝터 유량 보정 (무단위 배율형일 때만 1.0 적용)"
+    },
     "temp_sanity_min_c": -60.0,
     "temp_sanity_max_c": 1000.0,
     "hide_focus_box_when_zero": true,
