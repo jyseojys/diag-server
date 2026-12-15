@@ -127,6 +127,19 @@
     }
   ],
 
+  "splash_branding": {
+    "_guide": "active_index: 0~3(특정 문구 고정) | -1(매일 1~4번 문구 자동 순환) / min_display_ms: 스플래시 노출 시간(300~5000)",
+    "enabled": true,
+    "min_display_ms": 2200,
+    "active_index": 0,
+    "slogans": [
+      "Deep Vehicle Insight",
+      "Your Car, Unfiltered.",
+      "Feel Every Pulse of Your Car",
+      "From Warning to Clarity."
+    ]
+  },
+
   "sensor_ui_rules": {
     "version": "20261212_01",
     "_blink_options_guide": "mode: smart_alert(방안A) | pulse | on_change | both | off / style: dark_toggle | green_glow / focus_summary_hide_box_units: [\"km\", \"L\"](방안B)",
