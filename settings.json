@@ -149,9 +149,9 @@
   },
 
   "sensor_ui_rules": {
-    "version": "20261217_01",
-    "_blink_options_guide": "mode: smart_alert(방안A) | pulse | on_change | both | off / style: green_glow | dark_toggle / focus_summary_hide_box_units: [\"km\", \"L\"](방안B)",
-    "_dynamic_4_options_guide": "옵션1(텍스트+글로우플래시): enable_text_crisp_flash, enable_all_rows_text_flash / 옵션2(3초고정시 흰색): enable_stale_white_demotion, stale_to_white_ms, hide_box_when_stale / 옵션3(상단 LIVE 도트): enable_live_pulse_badge / 옵션4(하단 1.5px 바): enable_micro_gauge_bar",
+    "version": "20261217_02",
+    "_blink_options_guide": "mode: smart_alert | pulse | on_change | both | off / style: dark_toggle | green_glow",
+    "_row_tick_guide": "enable_full_row_tick_box: 행 전체 외곽 테두리 점등 / row_tick_palette: kr_stock(상승=레드,하락=블루) | diag_green_blue(상승=그린,하락=블루) | mono_green(단색그린)",
     "enable_focus_summary_menu": true,
     "bottom_menu_label_keys": {
       "d_08526": "인젝터 분류",
@@ -193,7 +193,7 @@
     ],
     "black_box_show_border": false,
     "black_box_blink_mode": "smart_alert",
-    "black_box_blink_style": "dark_toggle",   
+    "black_box_blink_style": "dark_toggle",
     "black_box_pulse_period_ms": 1000,
     "blink_duration_ms": 400,
 
@@ -204,6 +204,10 @@
     "hide_box_when_stale": false,
     "enable_live_pulse_badge": false,
     "enable_micro_gauge_bar": false,
+
+    "enable_full_row_tick_box": true,
+    "row_tick_palette": "kr_stock",
+    "enable_all_rows_tick_box": true,
 
     "level1_inactive_state_keys": {
       "d_06284": "아니오",
