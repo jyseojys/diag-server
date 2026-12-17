@@ -191,19 +191,19 @@
       "km",
       "L"
     ],
-    "black_box_show_border": true,
+    "black_box_show_border": false,
     "black_box_blink_mode": "smart_alert",
-    "black_box_blink_style": "green_glow",
+    "black_box_blink_style": "dark_toggle",   //dark_toggle, green_glow
     "black_box_pulse_period_ms": 1000,
     "blink_duration_ms": 400,
 
     "enable_text_crisp_flash": true,
-    "enable_all_rows_text_flash": true,
+    "enable_all_rows_text_flash": false,
     "enable_stale_white_demotion": true,
     "stale_to_white_ms": 3000,
     "hide_box_when_stale": false,
-    "enable_live_pulse_badge": true,
-    "enable_micro_gauge_bar": true,
+    "enable_live_pulse_badge": false,
+    "enable_micro_gauge_bar": false,
 
     "level1_inactive_state_keys": {
       "d_06284": "아니오",
