@@ -189,15 +189,16 @@
     "hide_focus_box_when_zero": true,
     "focus_summary_hide_box_units": [
       "km",
-      "L"
+      "L",
+      "litres",
+      "litre"
     ],
-    "black_box_show_border": false,
-    "black_box_blink_mode": "smart_alert",
+    "black_box_blink_mode": "off",
+    "enable_text_crisp_flash": false,
     "black_box_blink_style": "dark_toggle",
     "black_box_pulse_period_ms": 1000,
     "blink_duration_ms": 400,
 
-    "enable_text_crisp_flash": true,
     "enable_all_rows_text_flash": false,
     "enable_stale_white_demotion": true,
     "stale_to_white_ms": 3000,
