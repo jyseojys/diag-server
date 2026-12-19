@@ -259,7 +259,6 @@
   "pack_repair.safety_nox_1": "Resetting without repairing physical faults will cause warnings or start lockouts to persist.",
   "pack_repair.safety_nox_2": "Battery drain or disconnecting the OBD Scanner during the procedure may cause ECU initialization errors.",
   "pack_repair.safety_default_1": "Run only after completing repairs; never cut power or disconnect the OBD Scanner during communication.",
-  "Ejecute tras la reparación y mantenga conectado el escáner OBD.\tExecute após a reparação e mantenha o scanner OBD ligado.\tUitvoeren na reparatie en houd de OBD-scanner verbonden.\tKør efter reparation, og hold OBD-scanneren tilsluttet.\tKör efter reparation och håll OBD-scannern ansluten.\tJavítás után futtassa, és tartsa csatlakoztatva az OBD-szkennert.\tSpusťte po opravě a během komunikace neodpojujte OBD skener.\tUruchom po naprawie i nie odłączaj skanera OBD podczas komunikacji.\tSuorita korjauksen jälkeen ja pidä OBD-skanneri kytkettynä.\tΕκτελέστε μετά την επισκευή και κρατήστε συνδεδεμένο το OBD Scanner.\tZaženite po popravilu in med komunikacijo ne odklapljajte OBD-skenerja.\tPokrenite nakon popravka i ne odspajajte OBD skener tijekom komunikacije.\tЗапускайте после ремонта и не отключайте OBD-сканер во время связи.\tOnarımdan sonra çalıştırın ve iletişim sırasında OBD Tarayıcıyı çıkarmayın.\t请在完成检修后执行，通信期间切勿拔下OBD扫描仪。\t部品点検・修理後に実行し、通信中はOBDスキャナーを外さないでください。\tExecutați după reparații și păstrați scanerul OBD conectat.\tEjecute tras la reparación y mantenga conectado el escáner OBD.\tExecute após o reparo e mantenha o scanner OBD conectado.\tنفّذ بعد الإصلاح ولا تفصل جهاز فحص OBD أثناء الاتصال.": "",
   "menu.global_scan_title": "All-ECU Scan",
   "account.menu_stats": "Driving & Sensor Stats",
   "account.desc_stats": "Periodic sensor trends & peer comparison",
@@ -298,5 +297,11 @@
   "trial.started_title": "7-Day PRO Free Trial Notice",
   "trial.started_notice": "Your 7-day PRO Free Trial is now active.\\n\\nDuring the trial, you have full access to all-ECU diagnostics, live sensor monitoring, and special service functions.\\n\\nAfter 7 days, the app automatically switches to basic free mode.",
   "trial.active_remaining": "PRO Free Trial active ({}d left)",
-  "trial.free_mode_active": "Basic Free Mode active (Connect PRO Expansion Connector for full access)"
+  "trial.free_mode_active": "Basic Free Mode active (Connect PRO Expansion Connector for full access)",
+  "dpf.coolant_range_wait_desc": "(Auto-advances within {} ~ {})",
+  "dpf.coolant_min_inclusive_wait_desc": "(Auto-advances at or above {})",
+  "dpf.err_coolant_over_max": "Temperature exceeds safe limit ({}). Stopping procedure to protect vehicle. (Current: {})",
+  "pack_repair.unsupported_regen_ecu": "This ECU does not support particulate filter forced regeneration.",
+  "pack_repair.err_regen_execution_failed": "An error occurred during forced regeneration.",
+  "pack_repair.status_regen_running": "Forced regeneration in progress..."
 }
