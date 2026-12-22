@@ -266,7 +266,7 @@
   "account.menu_delete": "계정 삭제",
   "account.desc_delete": "계정 탈퇴 및 서버 주행 기록 삭제",
   "account.delete_dialog_title": "계정을 삭제하시겠습니까?",
-  "account.delete_dialog_body": "계정을 삭제하면 서버에 저장된 내 주행 기록과 원본 로그 파일이 즉시 영구 삭제되며 복구할 수 없습니다. (동종 차량 평균 비교용 통계 수치만 개인 식별 정보 없이 익명으로 유지됩니다.)",
+  "account.delete_dialog_body": "계정을 삭제하면 누적된 모든 주행 기록, 상세 센서 로그, 기간별 주행 통계 데이터가 모두 삭제됩니다. (동종 차량 평균 비교용 통계 수치만 개인 식별 정보 없이 익명으로 유지됩니다.)",
   "account.delete_confirm_btn": "계정 영구 삭제",
   "account.delete_cancel_btn": "취소",
   "account.delete_success_msg": "계정 및 개인 주행 데이터가 삭제되었습니다.",
@@ -336,5 +336,7 @@
   "iap.msg_store_unavailable": "현재 스토어 결제 정보를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.",
   "iap.msg_auth_required": "결제 및 구매 복원을 위해 계정 로그인 확인이 필요합니다.",
   "iap.msg_purchase_error": "결제 처리 중 오류가 발생했습니다.",
-  "iap.drawer_restore_desc": "기기 변경 또는 앱 재설치 후 기존 PRO 권한 복구"
+  "iap.drawer_restore_desc": "기기 변경 또는 앱 재설치 후 기존 PRO 권한 복구",
+  "iap.msg_already_bound_other_account": "이미 다른 계정에 등록된 구매 내역입니다. 구매 시 사용한 계정으로 로그인해 주세요.",
+  "account.delete_confirm_checkbox": "모든 주행 기록과 통계 데이터가 삭제됨을 확인했습니다."
 }

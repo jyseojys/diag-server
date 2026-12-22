@@ -266,7 +266,7 @@
   "account.menu_delete": "Delete Account",
   "account.desc_delete": "Delete account and personal driving logs",
   "account.delete_dialog_title": "Delete Your Account?",
-  "account.delete_dialog_body": "Deleting your account permanently removes your driving records and raw log files from the server. This action cannot be undone. (Only anonymized statistical values are retained for peer vehicle comparison.)",
+  "account.delete_dialog_body": "Deleting your account removes all accumulated driving records, detailed sensor logs, and periodic driving statistics from your account. (Only anonymized statistical values are retained for peer vehicle comparison.)",
   "account.delete_confirm_btn": "Delete Permanently",
   "account.delete_cancel_btn": "Cancel",
   "account.delete_success_msg": "Your account and personal driving data have been deleted.",
@@ -336,5 +336,7 @@
   "iap.msg_store_unavailable": "Unable to load store product details right now. Please try again later.",
   "iap.msg_auth_required": "Account sign-in verification is required for purchase or restore.",
   "iap.msg_purchase_error": "An error occurred while processing the purchase.",
-  "iap.drawer_restore_desc": "Restore previous PRO license after reinstall or device change"
+  "iap.drawer_restore_desc": "Restore previous PRO license after reinstall or device change",
+  "iap.msg_already_bound_other_account": "This purchase is already registered to another account. Please sign in with the account used at purchase.",
+  "account.delete_confirm_checkbox": "I confirm that all driving records and statistics will be deleted."
 }
