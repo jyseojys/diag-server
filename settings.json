@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-27",
   "standard_can_only_architectures": [
     "CDPO",
     "DPE",
@@ -14,6 +14,16 @@
     "KP1_B22",
     "O2C"
   ],
+  "hw_t0_standard_pin_families": [
+    "INJ",
+    "EPCU",
+    "SCR",
+    "BOITEVIT",
+    "ABRASR",
+    "DIRECTN"
+  ],
+  "hw_t0_extra_families_by_arch": {},
+  "known_pending_unmapped_keys": [],
   "lk_auth_config": {
     "sequence": [
       "ATSP2",
