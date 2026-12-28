@@ -149,7 +149,7 @@
   "drawer.menu_reset_vehicle_selection": "Reset Scan & Vehicle Selection",
   "scan.clear_dtc_rejected_guide": "• Engine OFF, Key Switch ON\\n• Key placed in the recognized position",
   "scan.offline_notice_title": "Internet Connection",
-  "scan.ecu_data_offline_error": "Internet required to load fault data",
+  "scan.ecu_data_offline_error": "Internet required to load diagnostic data",
   "scan.offline_notice_close": "Close",
   "sensor.select_all": "Select All",
   "sensor.btn_view_graph": "View Graph",
@@ -229,7 +229,7 @@
   "nox.status_completed": "NOx system fault reinitialization completed.",
   "nox.status_aborted": "NOx system fault reinitialization stopped.",
   "nox.nrc_engine_running_stop_first": "Engine is running. Turn off the engine (keep ignition ON) and try again.",
-  "menu.pack_repair_title": "Special Functions",
+  "menu.pack_repair_title": "Service Functions",
   "menu.special_diag_dpf_regen_sub": "Run stationary particle filter (DPF) regeneration",
   "menu.special_diag_nox_reset_sub": "Reinitialize SCR / deNOx system fault counters",
   "drawer.prefer_english_title": "Display in English",
@@ -341,5 +341,12 @@
   "account.delete_confirm_checkbox": "I confirm that all driving records and statistics will be deleted.",
   "sensor.buffer_warn_title": "Low OBD Scanner Buffer",
   "sensor.buffer_warn_body": "Some large ECU response data was cut off.\\n\\nFor stable communication and vehicle safety, an OBD Scanner with at least 0.5 KB buffer is recommended.",
-  "sensor.dont_show_again": "Don't show again"
+  "sensor.dont_show_again": "Don't show again",
+  "menu.focus_btn_add_from_categories": "Add Sensors",
+  "menu.focus_drag_reorder_hint": "Hold and drag an item to reorder",
+  "menu.focus_more_count": "+{} more",
+  "account.webview_offline_guide": "Driving & Sensor Stats requires an internet connection.\\nTo view live sensors, select a scanned ECU card.",
+  "account.webview_load_fail": "Unable to load the statistics page.\\nPlease try again shortly.",
+  "common.retry": "Retry",
+  "scan.ext_app_conflict_body": "Another app is using OBD scanner.\\nPaused to protect vehicle ECUs.\\nClose other OBD apps and retry."
 }
