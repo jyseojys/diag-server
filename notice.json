@@ -1,6 +1,6 @@
 {
   "is_active": true,
-  "notice_id": "20261228_initial_setup_and_ota_v8",
+  "notice_id": "20261229_latest_update_notice_v9",
   "type": "urgent",
   "repeat_policy": "once",
   "min_app_version": "",
@@ -12,11 +12,11 @@
   "action_urls": {},
   "action_labels": {},
   "titles": {
-    "ko": "필수 설정 및 최신 업데이트 안내",
-    "en": "SETUP & LATEST UPDATE NOTICE"
+    "ko": "최신 업데이트(v3.0.4) 및 이용 안내",
+    "en": "UPDATE (v3.0.4) & USAGE NOTICE"
   },
   "messages": {
-    "ko": "최초 진단 파일 로드에 인터넷이 필요합니다.\nWi-Fi 대신 Bluetooth(BT4 / BT3)로 연결해 주세요.\n\n────────────────────\n[최신 업데이트 및 지원 안내]\n\n• 스토어 최신 버전(v3.0.1+) 업데이트 권장\n저사양 OBD 어댑터 연결 안정성, 다중 바이트 센서 정확도 및 스캔 응답 방어 로직이 개선되었습니다. 플레이스토어 / 앱스토어에서 최신 버전 여부를 확인해 주세요.\n\n• Boxer / Jumper / Movano (X250FL) 지원 확대\n엔진·ABS/ESP·BSI·SCR 진단 DB가 OTA 배포되었습니다. 앱 재실행 후 All-ECU Scan 좌측 상단 메뉴(☰)에서 [스캔 기록 & 차량 선택 리셋] 또는 [전체 재스캔]을 실행해 주세요.\n\n• Apple 이메일 가리기 계정 문의 안내\n@privaterelay.appleid.com 계정은 보안 정책상 개발자 답장이 차단됩니다. 개별 회신이 필요하시면 문의 본문에 연락받을 이메일을 함께 적어 주세요.",
-    "en": "Internet is required for initial data loading.\nPlease use Bluetooth (BT4 / BT3), not Wi-Fi.\n\n────────────────────\n[Latest App & ECU Update]\n\n• Store Update Recommended (v3.0.1+)\nImproved low-buffer OBD stability, sensor byte accuracy, and connection recovery. Please check the App Store / Google Play for the latest version.\n\n• Boxer / Jumper / Movano (X250FL) OTA Ready\nRestart the app online, open Menu (☰) on 'All-ECU Scan' -> tap 'Reset Scan History & Vehicle Selection' (or 'Rescan All').\n\n• Apple 'Hide My Email' Notice\n@privaterelay.appleid.com blocks our replies. Please include a reachable email in your message if you need a direct response."
+    "ko": "• 최신 버전(v3.0.4) 순차 배포 중\n안정적인 진단을 위해 스토어에서 앱을 최신 버전으로 유지해 주세요.\n\n• Wi-Fi OBD 스캐너 + 모바일 데이터 동시 지원\nWi-Fi 연결 중에도 LTE/5G가 작동합니다. (Android는 연결 팝업에서 [연결 유지] 선택 / 상시 사용은 Bluetooth 권장)\n\n• 지원 차량 안내 (K-Line 미지원)\n표준 Full CAN(6/14번 핀) 차량 전용이며, 구형 K-Line 초기형 차량은 지원되지 않습니다.\n\n• 필수 이용 안내\n제어기 최초 진입 시 인터넷이 필요하며, 다른 OBD 앱은 종료해 주세요. 문의 시 답장 받을 이메일을 꼭 확인해 주세요.",
+    "en": "• Latest Update (v3.0.4) Rolling Out\nPlease keep PoBD-U updated on Google Play / App Store for best stability.\n\n• Wi-Fi OBD Scanner + Mobile Data Support\nLTE/5G now works while connected via Wi-Fi. (Android: tap 'Stay Connected' / Bluetooth recommended for daily use)\n\n• Vehicle Compatibility (No K-Line)\nSupports standard Full CAN (Pins 6/14) vehicles only. Legacy K-Line models are not supported.\n\n• Essential Tips\nInternet is required on first ECU entry, and close other OBD apps to avoid conflicts. Please enter a reachable reply-to email for inquiries."
   }
 }
