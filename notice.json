@@ -1,6 +1,6 @@
 {
   "is_active": true,
-  "notice_id": "20261231_monitoring_guide_notice_v12",
+  "notice_id": "20261231_monitoring_youtube_single_v13",
   "type": "urgent",
   "repeat_policy": "once",
   "min_app_version": "",
@@ -8,18 +8,22 @@
   "duration_sec": 0,
   "image_url": "",
   "image_fit": "cover",
-  "show_video": false,
-  "show_action": true,
+  "show_video": true,
+  "video_langs": [],
+  "video_url": "https://youtube.com/shorts/0LFZ9xTTvPw",
+  "video_urls": {
+    "ko": "https://youtube.com/shorts/0LFZ9xTTvPw",
+    "en": "https://youtube.com/shorts/0LFZ9xTTvPw"
+  },
+  "video_labels": {
+    "ko": "유튜브 시연 영상 바로 보기 (27초)",
+    "en": "Watch YouTube Demo Video (27s)"
+  },
+  "show_action": false,
   "action_langs": [],
-  "action_url": "https://pobd-server.duckdns.org/manual?lang=en#monitoring",
-  "action_urls": {
-    "ko": "https://pobd-server.duckdns.org/manual?lang=ko#monitoring",
-    "en": "https://pobd-server.duckdns.org/manual?lang=en#monitoring"
-  },
-  "action_labels": {
-    "ko": "25초 시연 영상 & 사용법 보기",
-    "en": "Watch 25s Video Demos & Guide"
-  },
+  "action_url": "",
+  "action_urls": {},
+  "action_labels": {},
   "titles": {
     "ko": "v3.0.5 신규 기능 및 업데이트 안내",
     "en": "NEW IN v3.0.5 · UPDATE & FEATURE GUIDE"
