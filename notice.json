@@ -1,22 +1,31 @@
 {
   "is_active": true,
-  "notice_id": "20261229_latest_update_notice_v9",
-  "type": "urgent",
+  "notice_id": "20261230_monitoring_guide_notice_v10",
+  "type": "info",
   "repeat_policy": "once",
-  "min_app_version": "",
+  "min_app_version": "3.0.5",
   "max_app_version": "",
   "duration_sec": 0,
   "image_url": "",
   "image_fit": "cover",
-  "show_action": false,
-  "action_urls": {},
-  "action_labels": {},
+  "show_video": false,
+  "show_action": true,
+  "action_langs": [],
+  "action_url": "https://pobd-server.duckdns.org/manual?lang=en#monitoring",
+  "action_urls": {
+    "ko": "https://pobd-server.duckdns.org/manual?lang=ko#monitoring",
+    "en": "https://pobd-server.duckdns.org/manual?lang=en#monitoring"
+  },
+  "action_labels": {
+    "ko": "매뉴얼 & 25초 영상 가이드 보기",
+    "en": "View Guide & 25s Video Demos"
+  },
   "titles": {
-    "ko": "최신 업데이트(v3.0.4) 및 이용 안내",
-    "en": "UPDATE (v3.0.4) & USAGE NOTICE"
+    "ko": "신규 기능 안내 (v3.0.5+) · 핵심 모니터링 & 빠른 시작",
+    "en": "NEW IN v3.0.5+ · CUSTOM MONITORING & FAST STARTUP"
   },
   "messages": {
-    "ko": "• 최신 버전(v3.0.4) 순차 배포 중\n안정적인 진단을 위해 스토어에서 앱을 최신 버전으로 유지해 주세요.\n\n• Wi-Fi OBD 스캐너 + 모바일 데이터 동시 지원\nWi-Fi 연결 중에도 LTE/5G가 작동합니다. (Android는 연결 팝업에서 [연결 유지] 선택 / 상시 사용은 Bluetooth 권장)\n\n• 지원 차량 안내 (K-Line 미지원)\n표준 Full CAN(6/14번 핀) 차량 전용이며, 구형 K-Line 초기형 차량은 지원되지 않습니다.\n\n• 필수 이용 안내\n제어기 최초 진입 시 인터넷이 필요하며, 다른 OBD 앱은 종료해 주세요. 문의 시 답장 받을 이메일을 꼭 확인해 주세요.",
-    "en": "• Latest Update (v3.0.4) Rolling Out\nPlease keep PoBD-U updated on Google Play / App Store for best stability.\n\n• Wi-Fi OBD Scanner + Mobile Data Support\nLTE/5G now works while connected via Wi-Fi. (Android: tap 'Stay Connected' / Bluetooth recommended for daily use)\n\n• Vehicle Compatibility (No K-Line)\nSupports standard Full CAN (Pins 6/14) vehicles only. Legacy K-Line models are not supported.\n\n• Essential Tips\nInternet is required on first ECU entry, and close other OBD apps to avoid conflicts. Please enter a reachable reply-to email for inquiries."
+    "ko": "• 핵심 모니터링(Key Monitoring) 맞춤 편집\n[Edit] 버튼에서 자주 보는 엔진·DPF 센서만 골라 추가·제외하고 순서를 자유롭게 배치할 수 있습니다.\n\n• 모니터링 시작 모드 (전체 스캔 건너뛰기)\n[Edit] 하단 '앱 실행 시 바로 열기'를 체크하면 다음 실행부터 전체 ECU 스캔을 건너뛰고 실시간 센서 화면으로 직행합니다. (동일 차량 3회 연결 후 활성화 / PRO 및 7일 체험 지원)\n\n• 필수 이용 안내\nWi-Fi 스캐너 연결 시 LTE/5G 동시 사용이 지원됩니다(Android '연결 유지' 선택). 표준 Full CAN(6/14번 핀) 전용이며 K-Line 초기형 차량은 지원되지 않습니다.",
+    "en": "• Custom Key Monitoring Layout\nTap [Edit] on Key Monitoring to add, remove, and reorder the engine & DPF sensors you check most.\n\n• Monitoring Startup Mode (Skip Full Scan)\nCheck 'Open on app launch' in [Edit] to skip the all-ECU scan on startup and jump straight into live sensor data. (Unlocked after 3 connections to the same vehicle / PRO & 7-Day Trial)\n\n• Essential Tips\nLTE/5G works alongside Wi-Fi OBD scanners (Android: tap 'Stay Connected'). Supports standard Full CAN (Pins 6/14) vehicles only (legacy K-Line not supported)."
   }
 }
