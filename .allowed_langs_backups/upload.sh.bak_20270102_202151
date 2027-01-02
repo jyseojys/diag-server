@@ -1,0 +1,625 @@
+#!/bin/bash
+set -euo pipefail
+
+# ==============================================================================
+# PoBD-U 통합 패키징 · 다국어(i18n) · 전 에셋 무배포 OTA · 클라우드 ECU 배포 스크립트
+# 실행 위치: /Users/seojaeyong/projects/dart_project/diagbox_extract_file/diag-server
+# 지원 옵션:
+#   ./upload.sh                   : i18n 동기화 -> 변경 감지 증분 암호화 -> 서버/앱 동기화 -> Push
+#   ./upload.sh --dry-run         : 0~5단계(i18n·암호화·동기화·보안검증) 실행 후 Push 직전 정지
+#   ./upload.sh --skip-i18n       : 구글 시트(update_i18n.py) 다운로드 단계만 건너뛰고 실행
+#   ./upload.sh --rebuild         : 전체 .dat(팩수리 포함) 강제 재빌드·재암호화 후 배포
+#   ./upload.sh --clean-app-json  : Flutter assets 내 구형 평문 JSON 일괄 정리 포함
+#   ./upload.sh --root <DIR>      : 특정 버전 작업 본부 루트 폴더 지정
+# ==============================================================================
+
+EXTRACT_ROOT="/Users/seojaeyong/firebird_data/3_diagbox_9_269_20261226"
+SERVER_DIR="/Users/seojaeyong/projects/dart_project/diagbox_extract_file/diag-server"
+FLUTTER_ASSETS_DIR="/Users/seojaeyong/projects/dart_project/flutter_blue_plus_rev00_new_project/example/assets"
+FLUTTER_DATA_MANAGER="/Users/seojaeyong/projects/dart_project/flutter_blue_plus_rev00_new_project/example/lib/services/data_manager.dart"
+
+# 임시 언어 제한 스위치: "ko,en" (추후 우분투 PC 전체 번역 완료 시 "ALL"로 변경하면 25개국어 전체 복귀)
+ALLOWED_LANGS="ko,en,el,fr,it"
+# 앱 UI(i18n/*.json) 허용 언어 스위치: data_manager.dart가 25개 전체 HTTP 200을 검증하므로 기본값 "ALL" 유지
+ALLOWED_I18N_LANGS="ALL"
+
+is_lang_allowed() {
+  local lang="$1"
+  [[ "$ALLOWED_LANGS" == "ALL" ]] && return 0
+  [[ ",$ALLOWED_LANGS," == *",$lang,"* ]]
+}
+
+is_i18n_lang_allowed() {
+  local lang="$1"
+  [[ "$ALLOWED_I18N_LANGS" == "ALL" ]] && return 0
+  [[ ",$ALLOWED_I18N_LANGS," == *",$lang,"* ]]
+}
+
+FORCE_REBUILD=false
+CLEAN_APP_JSON=false
+DRY_RUN=false
+SKIP_I18N=false
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --rebuild)
+      FORCE_REBUILD=true
+      shift
+      ;;
+    --clean-app-json)
+      CLEAN_APP_JSON=true
+      shift
+      ;;
+    --dry-run)
+      DRY_RUN=true
+      shift
+      ;;
+    --skip-i18n)
+      SKIP_I18N=true
+      shift
+      ;;
+    --root)
+      if [[ $# -lt 2 ]]; then
+        echo "❌ --root 옵션에는 경로 인자가 필요합니다."
+        exit 1
+      fi
+      EXTRACT_ROOT="$2"
+      shift 2
+      ;;
+    *)
+      echo "❌ 알 수 없는 옵션입니다: $1"
+      echo "   사용법: ./upload.sh [--dry-run] [--skip-i18n] [--rebuild] [--clean-app-json] [--root <EXTRACT_ROOT>]"
+      exit 1
+      ;;
+  esac
+done
+
+WORK_DIR="$EXTRACT_ROOT/assets"
+SCRIPTS_DIR="$EXTRACT_ROOT/scripts"
+CLOUD_RAW_ECU_DIR="$EXTRACT_ROOT/cloud_raw/ecu_groups_jsons"
+CLOUD_RAW_DTC_DIR="$EXTRACT_ROOT/cloud_raw/dtc_groups_lightweight"
+
+for d in "$EXTRACT_ROOT" "$WORK_DIR" "$SERVER_DIR" "$FLUTTER_ASSETS_DIR"; do
+  if [[ ! -d "$d" ]]; then
+    echo "❌ 필수 경로를 찾을 수 없습니다: $d"
+    exit 1
+  fi
+done
+
+if [[ ! -d "$WORK_DIR/data/architectures" || ! -f "$WORK_DIR/.pobd_master.key" ]]; then
+  echo "❌ 필수 정적 에셋($WORK_DIR/data/architectures) 또는 마스터 키(.pobd_master.key)가 누락되었습니다."
+  exit 1
+fi
+
+PYTHON_CMD="python3"
+if command -v python >/dev/null 2>&1; then
+  PYTHON_CMD="python"
+fi
+
+# ------------------------------------------------------------------------------
+# Helper: SERVER_DIR의 version_*.txt 값을 Flutter data_manager.dart 상수에 동기화
+# ------------------------------------------------------------------------------
+sync_flutter_bundled_versions() {
+  if [[ ! -f "$FLUTTER_DATA_MANAGER" ]]; then
+    echo "  ⚠️ 안내: $FLUTTER_DATA_MANAGER 파일을 찾을 수 없어 상수 동기화를 건너뜁니다."
+    return 0
+  fi
+
+  SERVER_DIR_ENV="$SERVER_DIR" DM_PATH_ENV="$FLUTTER_DATA_MANAGER" DRY_ENV="$DRY_RUN" "$PYTHON_CMD" - <<'PYEOF'
+import os, re
+from pathlib import Path
+
+server_dir = Path(os.environ["SERVER_DIR_ENV"])
+dm_path = Path(os.environ["DM_PATH_ENV"])
+is_dry = os.environ.get("DRY_ENV") == "true"
+
+def read_ver(filename: str):
+    p = server_dir / filename
+    return p.read_text(encoding="utf-8").strip() if p.exists() else None
+
+mapping = [
+    ("bundledSwVersion", read_ver("version_sw_mapping.txt")),
+    ("bundledCoreDatVersion", read_ver("version_core_dat.txt")),
+    ("bundledI18nVersion", read_ver("version_i18n.txt")),
+]
+
+content = dm_path.read_text(encoding="utf-8")
+new_content = content
+updated_items = []
+
+for const_name, ver_val in mapping:
+    if not ver_val:
+        continue
+    pattern = rf'(static\s+const\s+String\s+{const_name}\s*=\s*")([^"]*)("\s*;)'
+    match = re.search(pattern, new_content)
+    if match and match.group(2) != ver_val:
+        updated_items.append(f"{const_name}: {match.group(2)} -> {ver_val}")
+        new_content = re.sub(pattern, rf'\g<1>{ver_val}\g<3>', new_content, count=1)
+
+if updated_items:
+    if is_dry:
+        print(f"  🧪 [DRY-RUN 미리보기] data_manager.dart 상수 갱신 예정: {', '.join(updated_items)}")
+    else:
+        dm_path.write_text(new_content, encoding="utf-8")
+        print(f"  ✅ [Flutter 앱] data_manager.dart 기본 탑재 버전 상수 자동 갱신 완료 ({', '.join(updated_items)})")
+else:
+    print("  ✅ [Flutter 앱] data_manager.dart 기본 탑재 버전 상수 이미 최신 상태")
+PYEOF
+}
+
+echo "📂 활성 작업 본부 (EXTRACT_ROOT): $EXTRACT_ROOT"
+[[ "$DRY_RUN" == "true" ]] && echo "🧪 [DRY-RUN 모드] 5단계 보안 검증까지만 수행하며 git commit/push는 실행하지 않습니다."
+
+echo ""
+echo "======================================================================"
+echo " 🌐 [0/6] 구글 시트 25개국 다국어(i18n) 동기화 점검 (update_i18n.py)"
+echo "======================================================================"
+if [[ "$SKIP_I18N" == "true" ]]; then
+  echo "  ⏭️ --skip-i18n 옵션 활성화 -> 구글 시트 다운로드를 건너뜁니다."
+elif [[ -f "$SERVER_DIR/update_i18n.py" ]]; then
+  cd "$SERVER_DIR"
+  "$PYTHON_CMD" "$SERVER_DIR/update_i18n.py"
+  if [[ "$ALLOWED_I18N_LANGS" != "ALL" && -d "$SERVER_DIR/i18n" ]]; then
+    for i18n_file in "$SERVER_DIR/i18n"/*.json; do
+      [[ -f "$i18n_file" ]] || continue
+      lang_code=$(basename "$i18n_file" .json)
+      if ! is_i18n_lang_allowed "$lang_code"; then
+        rm -f "$i18n_file"
+      fi
+    done
+    echo "  🔒 [i18n 임시 제한] ALLOWED_I18N_LANGS=$ALLOWED_I18N_LANGS 외 타 언어 JSON 제외 완료"
+  fi
+  # 실제 i18n/*.json 내용 변경이 없으면 update_i18n.py가 덮어쓴 version_i18n.txt 타임스탬프 원복
+  I18N_DIFF=$(git --no-pager status --porcelain -- i18n/ || true)
+  if [[ -z "$I18N_DIFF" ]]; then
+    git checkout -- version_i18n.txt 2>/dev/null || true
+    echo "  ✅ [i18n] 시트 번역 내용 변경 없음 -> 기존 version_i18n.txt 유지"
+  else
+    echo "  📌 [i18n] 번역 JSON 변경 감지 -> 3·4단계에서 앱 동기화 및 버전 갱신 진행"
+  fi
+else
+  echo "  ⚠️ 안내: $SERVER_DIR/update_i18n.py 파일을 찾을 수 없어 건너뜁니다."
+fi
+
+echo ""
+echo "======================================================================"
+echo " 🚀 [1/6] 코어 에셋 · 통합 팩수리(Pack Repair) · SW 매핑 .dat 암호화 점검"
+echo "======================================================================"
+cd "$WORK_DIR"
+
+NEED_STEP1=false
+NEED_STEP2=false
+
+if [[ "$FORCE_REBUILD" == "true" ]]; then
+  NEED_STEP1=true
+  NEED_STEP2=true
+fi
+
+# 1-A. 통합 팩수리 프로파일 단일 원본($SCRIPTS_DIR/data/pack_repair_profiles.json) 점검
+# - 관리자 정식 JSON(scripts/data/pack_repair_profiles.json)을 유일한 원본으로 참조 (자동 덮어쓰기 차단)
+# - assets/data/ 내 구형 스테이징 복사본이 남아 있다면 혼선 방지를 위해 즉시 제거
+PACK_REPAIR_BUILDER="$SCRIPTS_DIR/build_pack_repair_profiles.py"
+PACK_REPAIR_SCRIPTS_JSON="$SCRIPTS_DIR/data/pack_repair_profiles.json"
+LEGACY_PACK_REPAIR_WORK_JSON="$WORK_DIR/data/pack_repair_profiles.json"
+
+if [[ -f "$LEGACY_PACK_REPAIR_WORK_JSON" ]]; then
+  rm -f "$LEGACY_PACK_REPAIR_WORK_JSON"
+  echo "  🧹 구형 스테이징 복사본 제거 완료 ($LEGACY_PACK_REPAIR_WORK_JSON -> 단일 원본 직결)"
+fi
+
+if [[ ! -f "$PACK_REPAIR_SCRIPTS_JSON" ]]; then
+  if [[ -f "$PACK_REPAIR_BUILDER" ]]; then
+    echo "🛠️ scripts/data/pack_repair_profiles.json 최초 생성 중 (build_pack_repair_profiles.py)..."
+    "$PYTHON_CMD" "$PACK_REPAIR_BUILDER" \
+      --work-root "$EXTRACT_ROOT" \
+      --db "$SCRIPTS_DIR/master_dsd.db" \
+      --out "$PACK_REPAIR_SCRIPTS_JSON"
+    NEED_STEP2=true
+  else
+    echo "❌ 필수 원본 누락: $PACK_REPAIR_SCRIPTS_JSON 파일을 찾을 수 없습니다."
+    exit 1
+  fi
+else
+  echo "  ✅ 관리자 단일 원본 참조 확인: $PACK_REPAIR_SCRIPTS_JSON"
+fi
+
+# 1-B. SW 매핑 정규화 점검
+if [[ ! -f "sw_mapping_base.json" ]]; then
+  NEED_STEP1=true
+else
+  [[ -f "sw_mapping_update_r3.json" && "sw_mapping_update_r3.json" -nt "sw_mapping_base.json" ]] && NEED_STEP1=true
+  [[ -f "sw_manual_patches.json" && "sw_manual_patches.json" -nt "sw_mapping_base.json" ]] && NEED_STEP1=true
+fi
+
+if [[ "$NEED_STEP1" == "true" ]]; then
+  echo "🔄 Step 1 정규화 실행 중 (step1_normalize_sw_mapping.py)..."
+  if [[ -f "sw_mapping_update_r3.json" ]]; then
+    "$PYTHON_CMD" step1_normalize_sw_mapping.py --input sw_mapping_update_r3.json
+  else
+    "$PYTHON_CMD" step1_normalize_sw_mapping.py
+  fi
+  NEED_STEP2=true
+else
+  echo "  ✅ sw_mapping_base.json 최신 상태 유지"
+fi
+
+# 1-C. Step 2 .dat 암호화 점검 (scripts/data/pack_repair_profiles.json 변경 및 .dat 누락 감지 포함)
+DAT_SENTINEL="dist_dat/sw_mapping_base.dat"
+PACK_REPAIR_DIST_DAT="dist_dat/data/pack_repair_profiles.dat"
+if [[ ! -f "$DAT_SENTINEL" ]]; then
+  NEED_STEP2=true
+elif [[ ! -f "$PACK_REPAIR_DIST_DAT" ]]; then
+  echo "  📌 dist_dat/data/pack_repair_profiles.dat 미생성 감지 -> Step 2 암호화 예약"
+  NEED_STEP2=true
+elif [[ "$PACK_REPAIR_SCRIPTS_JSON" -nt "$PACK_REPAIR_DIST_DAT" ]]; then
+  echo "  📌 관리자 팩수리 JSON 변경 감지: $PACK_REPAIR_SCRIPTS_JSON"
+  NEED_STEP2=true
+else
+  NEWER_JSON=$(find . -maxdepth 3 -name "*.json" ! -path "./dist_dat/*" -newer "$DAT_SENTINEL" -print -quit)
+  if [[ -n "$NEWER_JSON" ]]; then
+    echo "  📌 변경된 코어/아키텍처 JSON 감지: $NEWER_JSON"
+    NEED_STEP2=true
+  fi
+fi
+
+# 진단 다국어 사전(scripts/i18n_migration/output/diag_*.json, master 제외) 변경 및 .dat 누락 감지
+DIAG_I18N_DIR="$SCRIPTS_DIR/i18n_migration/output"
+if [[ -d "$DIAG_I18N_DIR" ]]; then
+  for diag_json in "$DIAG_I18N_DIR"/diag_*.json; do
+    [[ -f "$diag_json" ]] || continue
+    base_name=$(basename "$diag_json")
+    [[ "$base_name" == diag_master_* ]] && continue
+    lang_code="${base_name#diag_}"
+    lang_code="${lang_code%.json}"
+    if ! is_lang_allowed "$lang_code"; then
+      continue
+    fi
+    dat_name="${base_name%.json}.dat"
+    if [[ ! -f "dist_dat/lang/$dat_name" || "$diag_json" -nt "dist_dat/lang/$dat_name" ]]; then
+      echo "  📌 진단 사전 변경 또는 .dat 누락 감지: $base_name"
+      NEED_STEP2=true
+      break
+    fi
+  done
+fi
+
+if [[ "$NEED_STEP2" == "true" ]]; then
+  echo "🔐 Step 2 코어/팩수리/아키텍처 .dat 암호화 실행 중..."
+  "$PYTHON_CMD" step2_pack_secure_assets.py --pack-repair-json "$PACK_REPAIR_SCRIPTS_JSON"
+else
+  echo "  ✅ dist_dat/*.dat 최신 상태 유지"
+fi
+
+echo ""
+echo "======================================================================"
+echo " 🔐 [2/6] 클라우드 ECU 그룹(ecu_groups_dat) 증분 암호화 점검"
+echo "======================================================================"
+if [[ -d "$CLOUD_RAW_ECU_DIR" && -f "$WORK_DIR/step3_pack_cloud_ecu.py" ]]; then
+  STEP3_ARGS=(
+    "--src-dir" "$CLOUD_RAW_ECU_DIR"
+    "--out-dir" "$SERVER_DIR/ecu_groups_dat"
+    "--key-file" "$WORK_DIR/.pobd_master.key"
+  )
+  if [[ "$FORCE_REBUILD" == "true" ]]; then
+    "$PYTHON_CMD" "$WORK_DIR/step3_pack_cloud_ecu.py" "${STEP3_ARGS[@]}" --force
+  else
+    "$PYTHON_CMD" "$WORK_DIR/step3_pack_cloud_ecu.py" "${STEP3_ARGS[@]}"
+  fi
+else
+  echo "  ⚠️ 안내: $CLOUD_RAW_ECU_DIR 또는 step3_pack_cloud_ecu.py 미확인 (건너뜀)"
+fi
+
+echo ""
+echo "======================================================================"
+echo " 📦 [3/6] OTA 서버(core_dats + DTC + 매핑) 및 Flutter 앱(assets) 동기화"
+echo "======================================================================"
+
+# 3-A. SW 매핑 및 코어/팩수리/아키텍처 .dat OTA 반영 (복호화 평문 비교로 무변경 재복사 방지)
+WORK_DIR_ENV="$WORK_DIR" SERVER_DIR_ENV="$SERVER_DIR" FORCE_ENV="$FORCE_REBUILD" ALLOWED_LANGS_ENV="$ALLOWED_LANGS" "$PYTHON_CMD" - <<'PYEOF'
+import hashlib, json, os, shutil, zlib
+from pathlib import Path
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+MAGIC = b"PBD1"
+STRIP_KEYS = {"_guide"}
+
+work_dir = Path(os.environ["WORK_DIR_ENV"])
+dist_dir = work_dir / "dist_dat"
+server_dir = Path(os.environ["SERVER_DIR_ENV"])
+server_core_dir = server_dir / "core_dats"
+force_rebuild = os.environ.get("FORCE_ENV") == "true"
+
+key_hex = (work_dir / ".pobd_master.key").read_text(encoding="utf-8").strip()
+aesgcm = AESGCM(bytes.fromhex(key_hex))
+
+def strip_keys(obj):
+    if isinstance(obj, dict):
+        return {k: strip_keys(v) for k, v in obj.items() if k not in STRIP_KEYS}
+    if isinstance(obj, list):
+        return [strip_keys(x) for x in obj]
+    return obj
+
+def decrypt_canonical(dat_path: Path):
+    try:
+        raw = dat_path.read_bytes()
+        if len(raw) < 32 or raw[:4] != MAGIC:
+            return None
+        dec = zlib.decompress(aesgcm.decrypt(raw[4:16], raw[16:], MAGIC))
+        return json.dumps(strip_keys(json.loads(dec.decode("utf-8"))), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    except Exception:
+        return None
+
+# 1) sw_mapping_base.dat 평문 동일성 비교 반영
+src_sw = dist_dir / "sw_mapping_base.dat"
+dst_sw = server_dir / "sw_mapping_base.dat"
+if src_sw.exists():
+    need_sw_copy = force_rebuild or (not dst_sw.exists())
+    if not need_sw_copy:
+        need_sw_copy = decrypt_canonical(src_sw) != decrypt_canonical(dst_sw)
+    if need_sw_copy:
+        shutil.copy2(src_sw, dst_sw)
+        print("  ✅ [OTA 서버] sw_mapping_base.dat 변경 감지 -> 갱신 완료")
+    else:
+        print("  ✅ [OTA 서버] sw_mapping_base.dat 내용 동일 유지")
+
+# 2) core_dats (코어 + 통합 팩수리 + 아키텍처) 차등 반영 및 매니페스트 구성
+server_core_dir.mkdir(parents=True, exist_ok=True)
+manifest_path = server_core_dir / "core_dat_manifest.json"
+old_manifest = {}
+if manifest_path.exists():
+    try:
+        old_manifest = json.loads(manifest_path.read_text(encoding="utf-8")).get("files", {})
+    except Exception:
+        old_manifest = {}
+
+targets = [
+    "ecu_routing_map.dat",
+    "master_dtc_db.dat",
+    "master_routing_map.dat",
+    "dtc_parsing_rules.dat",
+    "zi_parsing_rules.dat",
+    "data/vehicles.dat",
+    "data/pack_repair_profiles.dat",
+]
+arch_dir = dist_dir / "data" / "architectures"
+if arch_dir.exists():
+    for p in sorted(arch_dir.glob("*.dat")):
+        targets.append(f"data/architectures/{p.name}")
+allowed_langs_raw = os.environ.get("ALLOWED_LANGS_ENV", "ALL").strip()
+allowed_langs = (
+    None
+    if allowed_langs_raw == "ALL"
+    else {x.strip() for x in allowed_langs_raw.split(",") if x.strip()}
+)
+
+lang_dir = dist_dir / "lang"
+if lang_dir.exists():
+    for p in sorted(lang_dir.glob("diag_*.dat")):
+        lang_code = p.stem[len("diag_"):]
+        if allowed_langs is not None and lang_code not in allowed_langs:
+            continue
+        targets.append(f"lang/{p.name}")
+
+server_lang_dir = server_core_dir / "lang"
+if allowed_langs is not None and server_lang_dir.exists():
+    for existing in sorted(server_lang_dir.glob("diag_*.dat")):
+        lang_code = existing.stem[len("diag_"):]
+        if lang_code not in allowed_langs:
+            existing.unlink()
+
+new_manifest = {}
+updated = 0
+for rel in targets:
+    src_dat = dist_dir / rel
+    dst_dat = server_core_dir / rel
+    if not src_dat.exists():
+        continue
+
+    need_copy = force_rebuild or (not dst_dat.exists()) or (rel not in old_manifest)
+    if not need_copy:
+        need_copy = decrypt_canonical(src_dat) != decrypt_canonical(dst_dat)
+
+    if need_copy:
+        dst_dat.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src_dat, dst_dat)
+        new_manifest[rel] = hashlib.sha256(dst_dat.read_bytes()).hexdigest()
+        updated += 1
+    else:
+        new_manifest[rel] = old_manifest[rel]
+
+if new_manifest != old_manifest or not manifest_path.exists():
+    manifest_path.write_text(
+        json.dumps({"total": len(new_manifest), "files": new_manifest}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    print(f"  ✅ [OTA 서버] core_dats 차등 패치 반영 완료 (변경 {updated}개 / 총 {len(new_manifest)}개)")
+else:
+    print(f"  ✅ [OTA 서버] core_dats 변경 없음 (총 {len(new_manifest)}개 유지)")
+PYEOF
+
+# 3-B. DTC 매니페스트 및 dtc_groups_lightweight 체크섬 차등 동기화
+if [[ -f "$WORK_DIR/dtc_group_manifest.json" ]]; then
+  if ! cmp -s "$WORK_DIR/dtc_group_manifest.json" "$SERVER_DIR/dtc_group_manifest.json"; then
+    cp -f "$WORK_DIR/dtc_group_manifest.json" "$SERVER_DIR/dtc_group_manifest.json"
+    echo "  ✅ [OTA 서버] dtc_group_manifest.json 갱신 완료"
+  else
+    echo "  ✅ [OTA 서버] dtc_group_manifest.json 내용 동일 유지"
+  fi
+fi
+
+if [[ -d "$CLOUD_RAW_DTC_DIR" ]]; then
+  mkdir -p "$SERVER_DIR/dtc_groups_lightweight"
+  rsync -a --delete --checksum --exclude=".DS_Store" "$CLOUD_RAW_DTC_DIR/" "$SERVER_DIR/dtc_groups_lightweight/"
+  echo "  ✅ [OTA 서버] dtc_groups_lightweight 차등 동기화 완료"
+fi
+
+# 3-C. Flutter 앱 내장 에셋 동기화 (OTA 서버 최종 확정본 $SERVER_DIR 기준으로 해시 100% 일치 보장)
+if [[ -f "$SERVER_DIR/sw_mapping_base.dat" ]]; then
+  cp -f "$SERVER_DIR/sw_mapping_base.dat" "$FLUTTER_ASSETS_DIR/sw_mapping_base.dat"
+fi
+
+CORE_ROOT_DATS=(
+  "ecu_routing_map.dat"
+  "master_dtc_db.dat"
+  "master_routing_map.dat"
+  "dtc_parsing_rules.dat"
+  "zi_parsing_rules.dat"
+)
+for dat_file in "${CORE_ROOT_DATS[@]}"; do
+  if [[ -f "$SERVER_DIR/core_dats/$dat_file" ]]; then
+    cp -f "$SERVER_DIR/core_dats/$dat_file" "$FLUTTER_ASSETS_DIR/$dat_file"
+  fi
+done
+
+mkdir -p "$FLUTTER_ASSETS_DIR/data/architectures"
+if [[ -f "$SERVER_DIR/core_dats/data/vehicles.dat" ]]; then
+  cp -f "$SERVER_DIR/core_dats/data/vehicles.dat" "$FLUTTER_ASSETS_DIR/data/vehicles.dat"
+fi
+if [[ -f "$SERVER_DIR/core_dats/data/pack_repair_profiles.dat" ]]; then
+  cp -f "$SERVER_DIR/core_dats/data/pack_repair_profiles.dat" "$FLUTTER_ASSETS_DIR/data/pack_repair_profiles.dat"
+fi
+rsync -a --delete --include="*.dat" --exclude="*" \
+  "$SERVER_DIR/core_dats/data/architectures/" \
+  "$FLUTTER_ASSETS_DIR/data/architectures/"
+
+if [[ -d "$SERVER_DIR/core_dats/lang" ]]; then
+  mkdir -p "$FLUTTER_ASSETS_DIR/lang"
+  rsync -a --delete --checksum --include="diag_*.dat" --exclude="*" \
+    "$SERVER_DIR/core_dats/lang/" \
+    "$FLUTTER_ASSETS_DIR/lang/"
+  rm -f "$FLUTTER_ASSETS_DIR/lang/"*.DU8 "$FLUTTER_ASSETS_DIR/lang/"diag_*.json
+fi
+
+if [[ -d "$SERVER_DIR/i18n" ]]; then
+  mkdir -p "$FLUTTER_ASSETS_DIR/i18n"
+  rsync -a --delete --checksum --include="*.json" --exclude="*" \
+    "$SERVER_DIR/i18n/" \
+    "$FLUTTER_ASSETS_DIR/i18n/"
+fi
+# 앱 에셋 폴더 내 평문 팩수리 JSON 잔존 원천 차단 (보안상 앱 번들에 평문 JSON 포함 금지)
+rm -f \
+  "$FLUTTER_ASSETS_DIR/pack_repair_profiles.json" \
+  "$FLUTTER_ASSETS_DIR/data/pack_repair_profiles.json" \
+  "$FLUTTER_ASSETS_DIR/dpf_regen_profiles.json" \
+  "$FLUTTER_ASSETS_DIR/data/dpf_regen_profiles.json" \
+  "$FLUTTER_ASSETS_DIR/nox_reset_profiles.json" \
+  "$FLUTTER_ASSETS_DIR/data/nox_reset_profiles.json"
+
+echo "  ✅ [Flutter 앱] 내장 .dat(팩수리 포함) 및 i18n 전체 동기화 완료 (평문 팩수리 JSON 0건 보장)"
+
+if [[ "$CLEAN_APP_JSON" == "true" ]]; then
+  rm -f \
+    "$FLUTTER_ASSETS_DIR/version_sw_mapping.json" \
+    "$FLUTTER_ASSETS_DIR/sw_mapping_update.json" \
+    "$FLUTTER_ASSETS_DIR/ecu_routing_map.json" \
+    "$FLUTTER_ASSETS_DIR/master_dtc_db.json" \
+    "$FLUTTER_ASSETS_DIR/master_routing_map.json" \
+    "$FLUTTER_ASSETS_DIR/dtc_parsing_rules.json" \
+    "$FLUTTER_ASSETS_DIR/zi_parsing_rules.json" \
+    "$FLUTTER_ASSETS_DIR/dtc_pcode_map.json" \
+    "$FLUTTER_ASSETS_DIR/dtc_group_manifest.json" \
+    "$FLUTTER_ASSETS_DIR/pack_repair_profiles.json"
+  rm -f \
+    "$FLUTTER_ASSETS_DIR/data/vehicles.json" \
+    "$FLUTTER_ASSETS_DIR/data/pack_repair_profiles.json" \
+    "$FLUTTER_ASSETS_DIR/data/dpf_regen_profiles.json" \
+    "$FLUTTER_ASSETS_DIR/data/dpf_regen_profiles.dat" \
+    "$FLUTTER_ASSETS_DIR/data/nox_reset_profiles.json" \
+    "$FLUTTER_ASSETS_DIR/data/nox_reset_profiles.dat"
+  rm -f "$FLUTTER_ASSETS_DIR/data/architectures/"*.json
+  echo "  🧹 [Flutter 앱] 구형 평문 JSON 및 구버전 프로파일 에셋 정리 완료"
+fi
+
+echo ""
+echo "======================================================================"
+echo " 🔎 [3.5/6] 클린 d_xxxxx · 암호화 .dat 실제 복호화 전수 무결성 감사"
+echo "======================================================================"
+AUDIT_SCRIPT="$SCRIPTS_DIR/i18n_migration/audit_clean_assets.py"
+if [[ ! -f "$AUDIT_SCRIPT" ]]; then
+  echo "❌ [감사 차단] 필수 무결성 감사 스크립트를 찾을 수 없습니다: $AUDIT_SCRIPT"
+  exit 1
+fi
+"$PYTHON_CMD" "$AUDIT_SCRIPT" --root "$EXTRACT_ROOT"
+
+echo ""
+echo "======================================================================"
+echo " 🕒 [4/6] 변경 영역 감지 및 version_*.txt · 앱 내장 버전 상수 자동 갱신"
+echo "======================================================================"
+cd "$SERVER_DIR"
+
+CHANGED_LIST=$(git --no-pager status --porcelain)
+if [[ -z "$CHANGED_LIST" ]]; then
+  sync_flutter_bundled_versions
+  echo "✨ 변경된 OTA 서버 파일이 없습니다. (서버와 로컬이 이미 100% 동일합니다)"
+  exit 0
+fi
+
+NOW_VER=$(date +'%Y%m%d_%H%M')
+
+# 대용량 변경 목록에서 파이프 버퍼 초과로 인한 SIGPIPE(141) 방지를 위해 Here-String(<<<) 사용
+if grep -qE "sw_mapping_base\.dat$" <<< "$CHANGED_LIST"; then
+  echo "$NOW_VER" > version_sw_mapping.txt
+  echo "  📌 sw_mapping_base.dat 변경 -> version_sw_mapping.txt 갱신 ($NOW_VER)"
+fi
+
+if grep -qE "core_dats/" <<< "$CHANGED_LIST"; then
+  echo "$NOW_VER" > version_core_dat.txt
+  echo "  📌 core_dats/ 변경 -> version_core_dat.txt 갱신 ($NOW_VER)"
+fi
+
+if grep -qE "i18n/" <<< "$CHANGED_LIST"; then
+  echo "$NOW_VER" > version_i18n.txt
+  echo "  📌 i18n/ 변경 -> version_i18n.txt 갱신 ($NOW_VER)"
+fi
+
+if grep -qE "(ecu_groups_dat/|dtc_groups_lightweight/|dtc_group_manifest\.json$)" <<< "$CHANGED_LIST"; then
+  echo "$NOW_VER" > version_db.txt
+  echo "  📌 클라우드 DB 변경 -> version_db.txt 갱신 ($NOW_VER)"
+fi
+
+# 서버 version_*.txt 확정 직후 Flutter data_manager.dart 내 bundled*Version 상수 동기화
+sync_flutter_bundled_versions
+
+echo ""
+echo "======================================================================"
+echo " 🛡️ [5/6] 스테이징 및 민감/평문 파일 유출 차단 보안 게이트"
+echo "======================================================================"
+git add .
+
+STAGED_FILES=$(git --no-pager diff --cached --name-only)
+FORBIDDEN_REGEX='(\.key$|\.py$|\.sh$|\.jsonc$|^ecu_groups_jsons/|^version_sw_mapping\.json$|^sw_mapping\.json$|^sw_mapping_base\.json$|^sw_manual_patches\.json$|^master_dtc_db\.json$|^ecu_routing_map\.json$|^master_routing_map\.json$|_parsing_rules\.json$|vehicles\.json$|pack_repair_profiles\.json$|dpf_regen_profiles\.json$|nox_reset_profiles\.json$|\.DU8$|diag_.*\.json$)'
+LEAKED_FILES=$(grep -E "$FORBIDDEN_REGEX" <<< "$STAGED_FILES" || true)
+
+if [[ -n "$LEAKED_FILES" ]]; then
+  echo "❌ [보안 차단] 공개 저장소에 올리면 안 되는 평문/민감 파일이 감지되었습니다!"
+  echo "$LEAKED_FILES"
+  git reset
+  exit 1
+fi
+echo "  ✅ 보안 검사 통과! (평문 JSON · 스크립트(.py/.sh) · 마스터 키 유출 0건)"
+
+if [[ "$DRY_RUN" == "true" ]]; then
+  echo ""
+  echo "======================================================================"
+  echo " 🧪 [DRY-RUN 완료] 스테이징된 변경 요약 (Push 미실행)"
+  echo "======================================================================"
+  git --no-pager diff --cached --shortstat
+  echo "  - 갱신된 버전 파일 목록:"
+  grep -E "^version_.*\.txt$" <<< "$STAGED_FILES" | sed 's/^/    • /' || true
+  git reset >/dev/null
+  git checkout -- version_sw_mapping.txt version_core_dat.txt version_i18n.txt version_db.txt 2>/dev/null || true
+  echo ""
+  echo "✅ 리허설 검증이 정상 통과했습니다! 실제 서버 배포 시 './upload.sh'를 실행하세요."
+  exit 0
+fi
+
+echo ""
+echo "======================================================================"
+echo " ☁️ [6/6] Git Commit 및 GitHub 원격 서버(main) 업로드"
+echo "======================================================================"
+COMMIT_MSG="Auto update: $(date +'%Y-%m-%d %H:%M:%S')"
+git commit -m "$COMMIT_MSG"
+git push origin main
+
+echo ""
+echo "✅ 전 에셋 암호화 OTA 서버 업로드 완료! ($COMMIT_MSG)"
